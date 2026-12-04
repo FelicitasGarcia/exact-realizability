@@ -1,0 +1,133 @@
+name = "Liquid mixer (EARS-CTRL, FRET semantics, next step)"
+# Requirements Req1-Req12 of Fig. 4 in "Just Formal Enough? Automated Analysis of EARS Requirements"
+# (Lucio, Rahman, Cheng, Mavin), as written in FRETish in Table 2.1 of "Compositional Realizability Checking
+# within FRET" (Giannakopoulou, Katis, Mavridou, Pressburger, NASA/TM-2021-20210013008), [LM-001]..[LM-012].
+# Each entry follows the FRET semantics of its FRETish sentence, with one change: outputs respond one step later.
+#
+# Conventions
+# - Inputs (sensors, lower case): start (start_button), stop (emergency_button), level_1_reached (liquid_level_1),
+#   level_2_reached (liquid_level_2), timer60_ends (timer_60sec_expire), timer120_ends (timer_120sec_expire).
+# - Outputs (actuators, upper case): VALVE_0/1/2 (true = open), MIXER (stirring_motor), TIMER_60 (timer_60sec_start),
+#   TIMER_120 (timer_120sec_start).
+#
+# FRET semantics, and how it is shifted to the next step
+# - "when C": FRET triggers the requirement when C becomes true from false (and when C holds at the first step).
+#   With future-time LTL only:  (C -> phi) & G((!C & X C) -> X phi).
+# - Next step: in FRET the controller sees the inputs of a step and then chooses that step's outputs. Here it
+#   chooses its outputs before it sees the step's inputs, so every output is delayed by one step while every
+#   input keeps its own step. An output at t+1 therefore depends only on inputs up to t, which the controller
+#   has already seen.
+#     "immediately satisfy R"        R(inputs_t, outputs_t)  ->  R(inputs_t, outputs_t+1)
+#     "until S satisfy R"            from the trigger, R at each step until S holds (a stop at the trigger step
+#                                    releases it at once)  ->  (R') W S, with R' the shifted response
+#   e.g. "until emergency_button satisfy if !liquid_level_2 then valve_1"  ->  ((!level_2_reached -> X VALVE_1) W stop)
+#
+# FRET reports one conflict for this set: [LM-001] and [LM-009] (start and stop pressed together). This is the
+# UNREALIZABLE set of Fig. 4. For the fixed set of Fig. 5, replace R1 by
+#   ltl = '(start -> ((!level_1_reached -> X VALVE_0) W (stop | level_1_reached))) & G((!start & X start) -> X((!level_1_reached -> X VALVE_0) W (stop | level_1_reached)))'
+# A1 (start and stop never together) is not in the paper: it is an assumption, so it only counts with
+# `exactreal check ... --with-assumptions`, as a diagnostic of which conflicts it would hide.
+
+[[entry]]
+id = "R1"
+kind = "requirement"
+# when start_button the liquid_mixer shall immediately satisfy if ! liquid_level_1 then valve_0
+ltl = '(start -> (!level_1_reached -> X VALVE_0)) & G((!start & X start) -> X(!level_1_reached -> X VALVE_0))'
+cstr = ["VALVE_0"]
+description = "While not liquid level 1 is reached, when start button is pressed the liquid mixer controller shall open valve 0"
+
+[[entry]]
+id = "R2"
+kind = "requirement"
+# when liquid_level_1 the liquid_mixer shall immediately satisfy ! valve_0
+ltl = '(level_1_reached -> X !VALVE_0) & G((!level_1_reached & X level_1_reached) -> X X !VALVE_0)'
+cstr = ["VALVE_0"]
+description = "When liquid level 1 is reached occurs, the liquid mixer controller shall close valve 0"
+
+[[entry]]
+id = "R3"
+kind = "requirement"
+# when liquid_level_1 the liquid_mixer shall until emergency_button satisfy if ! liquid_level_2 then valve_1
+ltl = '(level_1_reached -> ((!level_2_reached -> X VALVE_1) W stop)) & G((!level_1_reached & X level_1_reached) -> X((!level_2_reached -> X VALVE_1) W stop))'
+cstr = ["VALVE_1"]
+description = "While not liquid level 2 is reached, when liquid level 1 is reached the liquid mixer controller shall open valve 1 until emergency button is pressed"
+
+[[entry]]
+id = "R4"
+kind = "requirement"
+# when liquid_level_2 the liquid_mixer shall immediately satisfy ! valve_1
+ltl = '(level_2_reached -> X !VALVE_1) & G((!level_2_reached & X level_2_reached) -> X X !VALVE_1)'
+cstr = ["VALVE_1"]
+description = "When liquid level 2 is reached occurs, the liquid mixer controller shall close valve 1"
+
+[[entry]]
+id = "R5"
+kind = "requirement"
+# when liquid_level_2 the liquid_mixer shall immediately satisfy timer_60sec_start
+ltl = '(level_2_reached -> X TIMER_60) & G((!level_2_reached & X level_2_reached) -> X X TIMER_60)'
+cstr = ["TIMER_60"]
+description = "When liquid level 2 is reached occurs, the 60 sec timer shall start"
+
+[[entry]]
+id = "R6"
+kind = "requirement"
+# when liquid_level_2 the liquid_mixer shall until (timer_60sec_expire | emergency_button) satisfy stirring_motor
+ltl = '(level_2_reached -> ((X MIXER) W (timer60_ends | stop))) & G((!level_2_reached & X level_2_reached) -> X((X MIXER) W (timer60_ends | stop)))'
+cstr = ["MIXER"]
+description = "When liquid level 2 is reached happens, liquid mixer controller shall start stirring motor until 60 second timer expires or emergency button is pressed"
+
+[[entry]]
+id = "R7"
+kind = "requirement"
+# when timer_60sec_expire the liquid_mixer shall immediately satisfy timer_120sec_start
+ltl = '(timer60_ends -> X TIMER_120) & G((!timer60_ends & X timer60_ends) -> X X TIMER_120)'
+cstr = ["TIMER_120"]
+description = "When 60 second timer expires occurs, the 120 sec timer shall start"
+
+[[entry]]
+id = "R8"
+kind = "requirement"
+# when timer_60sec_expire the liquid_mixer shall until (timer_120sec_expire | emergency_button) satisfy valve_2
+ltl = '(timer60_ends -> ((X VALVE_2) W (timer120_ends | stop))) & G((!timer60_ends & X timer60_ends) -> X((X VALVE_2) W (timer120_ends | stop)))'
+cstr = ["VALVE_2"]
+description = "When 60 second timer expires happens, the liquid mixer controller shall open valve 2 until 120 sec timer expires or emergency button is pressed"
+
+[[entry]]
+id = "R9"
+kind = "requirement"
+# when emergency_button the liquid_mixer shall immediately satisfy ! valve_0
+ltl = '(stop -> X !VALVE_0) & G((!stop & X stop) -> X X !VALVE_0)'
+cstr = ["VALVE_0"]
+description = "When emergency button is pressed occurs, the liquid mixer controller shall close valve 0"
+
+[[entry]]
+id = "R10"
+kind = "requirement"
+# when emergency_button the liquid_mixer shall immediately satisfy ! valve_1
+ltl = '(stop -> X !VALVE_1) & G((!stop & X stop) -> X X !VALVE_1)'
+cstr = ["VALVE_1"]
+description = "When emergency button is pressed occurs, the liquid mixer controller shall close valve 1"
+
+[[entry]]
+id = "R11"
+kind = "requirement"
+# when emergency_button the liquid_mixer shall immediately satisfy ! valve_2
+ltl = '(stop -> X !VALVE_2) & G((!stop & X stop) -> X X !VALVE_2)'
+cstr = ["VALVE_2"]
+description = "When emergency button is pressed occurs, the liquid mixer controller shall close valve 2"
+
+[[entry]]
+id = "R12"
+kind = "requirement"
+# when emergency_button the liquid_mixer shall immediately satisfy ! stirring_motor
+ltl = '(stop -> X !MIXER) & G((!stop & X stop) -> X X !MIXER)'
+cstr = ["MIXER"]
+description = "When emergency button is pressed occurs, the liquid mixer controller shall stop stirring motor"
+
+# Not part of the paper. An assumption (not a domain property), so it is only used with --with-assumptions.
+
+[[entry]]
+id = "A1"
+kind = "assumption"
+ltl = 'G !(start & stop)'
+description = "Start and stop are never pressed together"

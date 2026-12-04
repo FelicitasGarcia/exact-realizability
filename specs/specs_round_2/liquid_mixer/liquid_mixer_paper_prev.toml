@@ -9,13 +9,11 @@ name = "Liquid mixer (EARS-CTRL)"
 #   "open = not close"), MIXER (true = start, false = stop, "start = not stop"), TIMER_60, TIMER_120 (true = start).
 # - Next-step response: a trigger at step t demands the response at step t+1 (X). The controller commits its
 #   outputs before it sees that step's inputs, so a same-step response to an input would not be realizable.
-# - "While A, when B, ... shall C until D"  =>  G((A & B) -> X(C W (D | !A)))   (W = weak until).
 #
 # This is the UNREALIZABLE set of Fig. 4 (R1 and R9 conflict when start and stop are pressed together).
-# A1 (start and stop never together) is not in the paper: it is an assumption, so it only counts with
+# A1 (start and stop never together) is an assumption, so it only counts with
 # `exactreal check ... --with-assumptions`, as a diagnostic of which conflicts it would hide.
-# For the fixed set of Fig. 5, replace R1 by:
-#   ltl = 'G((!level_1_reached & start) -> X(VALVE_0 W (stop | level_1_reached)))'
+
 
 [[entry]]
 id = "R1"

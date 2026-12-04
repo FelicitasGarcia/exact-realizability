@@ -1,0 +1,79 @@
+<svg
+ viewBox="0.00 0.00 370.76 103.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 99)">
+
+
+<g id="node1" class="node">
+
+<ellipse fill="currentColor" stroke="currentColor" cx="2.88" cy="-40" rx="2.88" ry="2.88"/>
+</g>
+
+<g id="node2" class="node">
+
+<ellipse fill="none" stroke="currentColor" cx="64.76" cy="-40" rx="18" ry="18"/>
+<text fill="currentColor" text-anchor="middle" x="64.76" y="-36.6" font-family="Inter" font-size="13.00">q0</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="currentColor" d="M5.87,-40C11.15,-40 25.98,-40 39.31,-40"/>
+<polygon fill="currentColor" stroke="currentColor" points="39.49,-42.45 46.49,-40 39.49,-37.55 39.49,-42.45"/>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="currentColor" d="M58.48,-57.22C56.28,-70.06 58.38,-83 64.76,-83 69.95,-83 72.3,-74.46 71.82,-64.37"/>
+<polygon fill="currentColor" stroke="currentColor" points="74.24,-63.91 71.04,-57.22 69.37,-64.44 74.24,-63.91"/>
+<text fill="currentColor" text-anchor="start" x="49.26" y="-86.2" font-family="Inter" font-size="11.00">¬stop</text>
+</g>
+
+<g id="node3" class="node">
+
+<ellipse fill="none" stroke="currentColor" cx="208.76" cy="-52" rx="18" ry="18"/>
+<text fill="currentColor" text-anchor="middle" x="208.76" y="-48.6" font-family="Inter" font-size="13.00">q1</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="currentColor" d="M81.66,-46.91C88.08,-49.35 95.65,-51.79 102.76,-53 130.09,-57.66 162,-56.43 183.41,-54.67"/>
+<polygon fill="currentColor" stroke="currentColor" points="183.76,-57.09 190.52,-54.03 183.32,-52.21 183.76,-57.09"/>
+<text fill="currentColor" text-anchor="start" x="124.76" y="-59.2" font-family="Inter" font-size="11.00">stop</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="currentColor" d="M192.28,-44.71C185.78,-42.03 178.06,-39.33 170.76,-38 143.33,-32.98 111.19,-34.68 89.76,-36.85"/>
+<polygon fill="currentColor" stroke="currentColor" points="89.35,-34.43 82.66,-37.63 89.88,-39.3 89.35,-34.43"/>
+<text fill="currentColor" text-anchor="start" x="102.76" y="-42.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">¬V2</text>
+<text fill="currentColor" text-anchor="start" x="125.76" y="-42.2" font-family="Inter" font-size="11.00"> ∧ ¬stop</text>
+</g>
+
+<g id="node4" class="node">
+
+<ellipse fill="none" stroke="currentColor" cx="344.76" cy="-18" rx="18" ry="18"/>
+<text fill="currentColor" text-anchor="middle" x="344.76" y="-14.6" font-family="Inter" font-size="13.00">q2</text>
+</g>
+
+<g id="edge5" class="edge">
+
+<path fill="none" stroke="currentColor" d="M226.46,-47.76C250.03,-41.78 293.18,-30.83 320.06,-24.01"/>
+<polygon fill="currentColor" stroke="currentColor" points="320.67,-26.39 326.85,-22.29 319.46,-21.64 320.67,-26.39"/>
+<text fill="currentColor" text-anchor="start" x="246.76" y="-45.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">¬V2</text>
+<text fill="currentColor" text-anchor="start" x="269.76" y="-45.2" font-family="Inter" font-size="11.00"> ∧ stop</text>
+</g>
+
+<g id="edge6" class="edge">
+
+<path fill="none" stroke="currentColor" d="M326.73,-16.47C303.97,-14.51 262.37,-11.22 226.76,-10 210.77,-9.45 206.68,-8.39 190.76,-10 151.04,-14.02 141.36,-17.83 102.76,-28 98.22,-29.2 93.41,-30.63 88.82,-32.08"/>
+<polygon fill="currentColor" stroke="currentColor" points="87.75,-29.85 81.85,-34.35 89.27,-34.51 87.75,-29.85"/>
+<text fill="currentColor" text-anchor="start" x="193.26" y="-13.2" font-family="Inter" font-size="11.00">¬stop</text>
+</g>
+
+<g id="edge7" class="edge">
+
+<path fill="none" stroke="currentColor" d="M334.28,-32.98C329.18,-46.51 332.67,-61 344.76,-61 354.77,-61 358.88,-51.06 357.11,-39.97"/>
+<polygon fill="currentColor" stroke="currentColor" points="359.42,-39.11 355.24,-32.98 354.68,-40.38 359.42,-39.11"/>
+<text fill="currentColor" text-anchor="start" x="332.76" y="-64.2" font-family="Inter" font-size="11.00">stop</text>
+</g>
+</g>
+</svg>

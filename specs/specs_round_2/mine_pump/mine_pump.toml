@@ -40,8 +40,3 @@ kind = "domain"
 ltl = 'G !(highWater & lowWater)'
 description = "The water cannot be high and low at the same time"
 
-[[entry]]
-id = "A1"
-kind = "assumption"
-ltl = 'G !methane'
-description = "Ventilation keeps methane away (can fail)"

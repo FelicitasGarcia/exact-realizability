@@ -1,0 +1,51 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=1.5cm,landscape]{geometry}
+\usepackage{amsmath,amssymb,bm,xcolor,tikz,adjustbox}
+\renewcommand{\boldsymbol}{\bm}
+\input{tikz/preamble}
+\begin{document}
+\begin{figure}[p]\centering
+\adjustbox{max width=.48\linewidth}{\input{tikz/R1}}\hfill\adjustbox{max width=.48\linewidth}{\input{tikz/R9}}
+\par\medskip\begin{minipage}{\linewidth}\footnotesize
+R1: $(\mathit{start}  \to  (\lnot l_1  \to  X \ctl{V_0}))  \land  G((\lnot \mathit{start}  \land  X \mathit{start})  \to  X(\lnot l_1  \to  X \ctl{V_0}))$\\R9: $(\mathit{stop}  \to  X \lnot \ctl{V_0})  \land  G((\lnot \mathit{stop}  \land  X \mathit{stop})  \to  X X \lnot \ctl{V_0})$
+\end{minipage}\par\bigskip
+\caption{Monitors of R1 and R9 alone.}
+\end{figure}
+\begin{figure}[p]\centering
+\adjustbox{max width=\linewidth,max totalheight=.85\textheight}{\input{tikz/R1_and_R9}}
+\caption{Deterministic monitor (Spot, all states accepting) of R1~$\land$~R9 in \texttt{liquid\_mixer\_paper.toml}. \textcolor{ctlc}{\textbf{Blue}}: actor outputs. $l_1, l_2$: level 1/2 reached; $t_{60}, t_{120}$: timer ends. \textcolor{badc}{Red}: a state where some actor output is allowed for some inputs but not for all; the dashed edge gives the refused letters.}
+\end{figure}
+\begin{figure}[p]\centering
+\adjustbox{max width=.48\linewidth}{\input{tikz/R3}}\hfill\adjustbox{max width=.48\linewidth}{\input{tikz/R10}}
+\par\medskip\begin{minipage}{\linewidth}\footnotesize
+R3: $(l_1  \to  ((\lnot l_2  \to  X \ctl{V_1})  \mathbin{W}  \mathit{stop}))  \land  G((\lnot l_1  \land  X l_1)  \to  X((\lnot l_2  \to  X \ctl{V_1})  \mathbin{W}  \mathit{stop}))$\\R10: $(\mathit{stop}  \to  X \lnot \ctl{V_1})  \land  G((\lnot \mathit{stop}  \land  X \mathit{stop})  \to  X X \lnot \ctl{V_1})$
+\end{minipage}\par\bigskip
+\caption{Monitors of R3 and R10 alone.}
+\end{figure}
+\begin{figure}[p]\centering
+\adjustbox{max width=\linewidth,max totalheight=.85\textheight}{\input{tikz/R3_and_R10}}
+\caption{Deterministic monitor (Spot, all states accepting) of R3~$\land$~R10 in \texttt{liquid\_mixer\_paper.toml}. \textcolor{ctlc}{\textbf{Blue}}: actor outputs. $l_1, l_2$: level 1/2 reached; $t_{60}, t_{120}$: timer ends. \textcolor{badc}{Red}: a state where some actor output is allowed for some inputs but not for all; the dashed edge gives the refused letters.}
+\end{figure}
+\begin{figure}[p]\centering
+\adjustbox{max width=.48\linewidth}{\input{tikz/R6}}\hfill\adjustbox{max width=.48\linewidth}{\input{tikz/R12}}
+\par\medskip\begin{minipage}{\linewidth}\footnotesize
+R6: $(l_2  \to  ((X \ctl{\mathit{MIX}})  \mathbin{W}  (t_{60}  \lor  \mathit{stop})))  \land  G((\lnot l_2  \land  X l_2)  \to  X((X \ctl{\mathit{MIX}})  \mathbin{W}  (t_{60}  \lor  \mathit{stop})))$\\R12: $(\mathit{stop}  \to  X \lnot \ctl{\mathit{MIX}})  \land  G((\lnot \mathit{stop}  \land  X \mathit{stop})  \to  X X \lnot \ctl{\mathit{MIX}})$
+\end{minipage}\par\bigskip
+\caption{Monitors of R6 and R12 alone.}
+\end{figure}
+\begin{figure}[p]\centering
+\adjustbox{max width=\linewidth,max totalheight=.85\textheight}{\input{tikz/R6_and_R12}}
+\caption{Deterministic monitor (Spot, all states accepting) of R6~$\land$~R12 in \texttt{liquid\_mixer\_paper.toml}. \textcolor{ctlc}{\textbf{Blue}}: actor outputs. $l_1, l_2$: level 1/2 reached; $t_{60}, t_{120}$: timer ends. \textcolor{badc}{Red}: a state where some actor output is allowed for some inputs but not for all; the dashed edge gives the refused letters.}
+\end{figure}
+\begin{figure}[p]\centering
+\adjustbox{max width=.48\linewidth}{\input{tikz/R8}}\hfill\adjustbox{max width=.48\linewidth}{\input{tikz/R11}}
+\par\medskip\begin{minipage}{\linewidth}\footnotesize
+R8: $(t_{60}  \to  ((X \ctl{V_2})  \mathbin{W}  (t_{120}  \lor  \mathit{stop})))  \land  G((\lnot t_{60}  \land  X t_{60})  \to  X((X \ctl{V_2})  \mathbin{W}  (t_{120}  \lor  \mathit{stop})))$\\R11: $(\mathit{stop}  \to  X \lnot \ctl{V_2})  \land  G((\lnot \mathit{stop}  \land  X \mathit{stop})  \to  X X \lnot \ctl{V_2})$
+\end{minipage}\par\bigskip
+\caption{Monitors of R8 and R11 alone.}
+\end{figure}
+\begin{figure}[p]\centering
+\adjustbox{max width=\linewidth,max totalheight=.85\textheight}{\input{tikz/R8_and_R11}}
+\caption{Deterministic monitor (Spot, all states accepting) of R8~$\land$~R11 in \texttt{liquid\_mixer\_paper.toml}. \textcolor{ctlc}{\textbf{Blue}}: actor outputs. $l_1, l_2$: level 1/2 reached; $t_{60}, t_{120}$: timer ends. \textcolor{badc}{Red}: a state where some actor output is allowed for some inputs but not for all; the dashed edge gives the refused letters.}
+\end{figure}
+\end{document}

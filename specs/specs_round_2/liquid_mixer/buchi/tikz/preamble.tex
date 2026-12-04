@@ -1,0 +1,9 @@
+\usetikzlibrary{arrows.meta}
+\definecolor{ctlc}{HTML}{1D5FD8}\definecolor{badc}{HTML}{E8251A}
+\newcommand{\ctl}[1]{\textcolor{ctlc}{\boldsymbol{#1}}}
+\tikzset{mon/.style={>={Stealth[length=1.8mm]},->,font=\small},
+  state/.style={circle,draw,thick,minimum size=8mm,inner sep=0pt},
+  bad/.style={draw=badc,text=badc,line width=1.2pt},
+  lab/.style={font=\scriptsize,align=center,inner sep=1pt,fill=white,fill opacity=.85,text opacity=1},
+  viol/.style={draw=badc,text=badc,dashed,rounded corners,font=\scriptsize,align=center},
+  badedge/.style={draw=badc,dashed}}

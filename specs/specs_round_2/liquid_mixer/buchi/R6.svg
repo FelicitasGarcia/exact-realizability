@@ -1,0 +1,99 @@
+<svg
+ viewBox="0.00 0.00 429.76 148.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 144)">
+
+
+<g id="node1" class="node">
+
+<ellipse fill="currentColor" stroke="currentColor" cx="2.88" cy="-39" rx="2.88" ry="2.88"/>
+</g>
+
+<g id="node2" class="node">
+
+<ellipse fill="none" stroke="currentColor" cx="64.76" cy="-39" rx="18" ry="18"/>
+<text fill="currentColor" text-anchor="middle" x="64.76" y="-35.6" font-family="Inter" font-size="13.00">q0</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="currentColor" d="M5.87,-39C11.15,-39 25.98,-39 39.31,-39"/>
+<polygon fill="currentColor" stroke="currentColor" points="39.49,-41.45 46.49,-39 39.49,-36.55 39.49,-41.45"/>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="currentColor" d="M58.48,-56.22C56.28,-69.06 58.38,-82 64.76,-82 69.95,-82 72.3,-73.46 71.82,-63.37"/>
+<polygon fill="currentColor" stroke="currentColor" points="74.24,-62.91 71.04,-56.22 69.37,-63.44 74.24,-62.91"/>
+<text fill="currentColor" text-anchor="start" x="55.76" y="-85.2" font-family="Inter" font-size="11.00">¬l2</text>
+</g>
+
+<g id="node3" class="node">
+
+<ellipse fill="none" stroke="currentColor" cx="239.26" cy="-85" rx="18" ry="18"/>
+<text fill="currentColor" text-anchor="middle" x="239.26" y="-81.6" font-family="Inter" font-size="13.00">q1</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="currentColor" d="M73.79,-54.59C80.11,-65.02 89.98,-77.9 102.76,-84 138.63,-101.1 186.15,-96.07 214.34,-90.67"/>
+<polygon fill="currentColor" stroke="currentColor" points="215.04,-93.03 221.41,-89.23 214.06,-88.23 215.04,-93.03"/>
+<text fill="currentColor" text-anchor="start" x="102.76" y="-98.2" font-family="Inter" font-size="11.00">l2 ∧ ¬stop ∧ ¬t60</text>
+</g>
+
+<g id="node4" class="node">
+
+<ellipse fill="none" stroke="currentColor" cx="403.76" cy="-18" rx="18" ry="18"/>
+<text fill="currentColor" text-anchor="middle" x="403.76" y="-14.6" font-family="Inter" font-size="13.00">q2</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="currentColor" d="M82.69,-36.99C88.98,-36.29 96.19,-35.54 102.76,-35 205.09,-26.57 327.4,-21.06 378.48,-18.95"/>
+<polygon fill="currentColor" stroke="currentColor" points="378.6,-21.4 385.49,-18.67 378.4,-16.51 378.6,-21.4"/>
+<text fill="currentColor" text-anchor="start" x="215.76" y="-42.2" font-family="Inter" font-size="11.00">l2 ∧ stop</text>
+<text fill="currentColor" text-anchor="start" x="218.76" y="-30.2" font-family="Inter" font-size="11.00">l2 ∧ t60</text>
+</g>
+
+<g id="edge6" class="edge">
+
+<path fill="none" stroke="currentColor" d="M225.02,-73.56C217.07,-67.32 206.44,-60.07 195.76,-56 160.57,-42.58 116.57,-39.4 89.84,-38.84"/>
+<polygon fill="currentColor" stroke="currentColor" points="89.82,-36.39 82.78,-38.74 89.75,-41.29 89.82,-36.39"/>
+<text fill="currentColor" text-anchor="start" x="104.26" y="-70.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">MIX</text>
+<text fill="currentColor" text-anchor="start" x="126.26" y="-70.2" font-family="Inter" font-size="11.00"> ∧ ¬l2 ∧ stop</text>
+<text fill="currentColor" text-anchor="start" x="107.26" y="-59.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">MIX</text>
+<text fill="currentColor" text-anchor="start" x="129.26" y="-59.2" font-family="Inter" font-size="11.00"> ∧ ¬l2 ∧ t60</text>
+</g>
+
+<g id="edge5" class="edge">
+
+<path fill="none" stroke="currentColor" d="M226.97,-98.65C219.74,-112.54 223.84,-128 239.26,-128 252.27,-128 257.22,-116.99 254.11,-105.21"/>
+<polygon fill="currentColor" stroke="currentColor" points="256.38,-104.28 251.55,-98.65 251.81,-106.06 256.38,-104.28"/>
+<text fill="currentColor" text-anchor="start" x="186.76" y="-132.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">MIX</text>
+<text fill="currentColor" text-anchor="start" x="208.76" y="-132.2" font-family="Inter" font-size="11.00"> ∧ ¬stop ∧ ¬t60</text>
+</g>
+
+<g id="edge7" class="edge">
+
+<path fill="none" stroke="currentColor" d="M256.74,-79.35C280.95,-70.89 327.42,-54.12 365.76,-37 370.75,-34.77 376.02,-32.21 380.97,-29.69"/>
+<polygon fill="currentColor" stroke="currentColor" points="382.37,-31.72 387.46,-26.33 380.12,-27.37 382.37,-31.72"/>
+<text fill="currentColor" text-anchor="start" x="282.76" y="-83.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">MIX</text>
+<text fill="currentColor" text-anchor="start" x="304.76" y="-83.2" font-family="Inter" font-size="11.00"> ∧ l2 ∧ stop</text>
+<text fill="currentColor" text-anchor="start" x="285.76" y="-72.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">MIX</text>
+<text fill="currentColor" text-anchor="start" x="307.76" y="-72.2" font-family="Inter" font-size="11.00"> ∧ l2 ∧ t60</text>
+</g>
+
+<g id="edge8" class="edge">
+
+<path fill="none" stroke="currentColor" d="M385.7,-15.1C339.15,-7.83 206.46,8.46 102.76,-22 97.63,-23.51 92.3,-25.61 87.34,-27.82"/>
+<polygon fill="currentColor" stroke="currentColor" points="86.16,-25.67 80.86,-30.86 88.23,-30.11 86.16,-25.67"/>
+<text fill="currentColor" text-anchor="start" x="230.26" y="-7.2" font-family="Inter" font-size="11.00">¬l2</text>
+</g>
+
+<g id="edge9" class="edge">
+
+<path fill="none" stroke="currentColor" d="M392.14,-32.09C385.72,-45.87 389.59,-61 403.76,-61 415.6,-61 420.25,-50.43 417.71,-38.91"/>
+<polygon fill="currentColor" stroke="currentColor" points="419.96,-37.93 415.38,-32.09 415.33,-39.51 419.96,-37.93"/>
+<text fill="currentColor" text-anchor="start" x="398.76" y="-64.2" font-family="Inter" font-size="11.00">l2</text>
+</g>
+</g>
+</svg>

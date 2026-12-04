@@ -1,0 +1,14 @@
+\begin{tikzpicture}[mon]
+  \coordinate (init) at (0.06,0.49);
+  \node[state] (s0) at (1.42,0.49) {$q_{0}$};
+  \node[state] (s1) at (4.33,0.49) {$q_{1}$};
+  \draw[] (0.13,0.49) .. controls (0.24,0.49) and (0.57,0.49) .. (0.86,0.49) -- (1.02,0.49);
+  \draw[] (1.28,0.86) .. controls (1.23,1.14) and (1.28,1.43) .. (1.42,1.43) .. controls (1.53,1.43) and (1.58,1.24) .. (1.57,1.02) -- (1.55,0.86);
+  \node[lab] at (1.42,1.56) {$\lnot \mathit{stop}$};
+  \draw[] (1.81,0.49) .. controls (2.31,0.49) and (3.20,0.49) .. (3.77,0.49) -- (3.93,0.49);
+  \node[lab] at (2.87,0.62) {$\mathit{stop}$};
+  \draw[] (3.98,0.29) .. controls (3.83,0.21) and (3.66,0.13) .. (3.49,0.09) .. controls (2.95,-0.03) and (2.79,-0.03) .. (2.25,0.09) .. controls (2.13,0.12) and (2.01,0.17) .. (1.91,0.22) -- (1.76,0.29);
+  \node[lab] at (2.87,0.22) {$\ctl{\lnot V_0} \land \lnot \mathit{stop}$};
+  \draw[] (4.10,0.81) .. controls (3.99,1.11) and (4.07,1.43) .. (4.33,1.43) .. controls (4.54,1.43) and (4.63,1.21) .. (4.59,0.97) -- (4.55,0.81);
+  \node[lab] at (4.33,1.56) {$\ctl{\lnot V_0} \land \mathit{stop}$};
+\end{tikzpicture}

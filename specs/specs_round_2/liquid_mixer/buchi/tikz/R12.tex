@@ -1,0 +1,19 @@
+\begin{tikzpicture}[mon]
+  \coordinate (init) at (0.06,0.87);
+  \node[state] (s0) at (1.42,0.87) {$q_{0}$};
+  \node[state] (s1) at (4.46,1.14) {$q_{1}$};
+  \node[state] (s2) at (7.43,0.39) {$q_{2}$};
+  \draw[] (0.13,0.87) .. controls (0.24,0.87) and (0.57,0.87) .. (0.86,0.87) -- (1.02,0.87);
+  \draw[] (1.28,1.25) .. controls (1.23,1.53) and (1.28,1.82) .. (1.42,1.82) .. controls (1.53,1.82) and (1.58,1.63) .. (1.57,1.41) -- (1.55,1.25);
+  \node[lab] at (1.42,1.95) {$\lnot \mathit{stop}$};
+  \draw[] (1.79,1.03) .. controls (1.93,1.08) and (2.09,1.13) .. (2.25,1.16) .. controls (2.81,1.25) and (3.46,1.23) .. (3.91,1.20) -- (4.06,1.18);
+  \node[lab] at (2.94,1.36) {$\mathit{stop}$};
+  \draw[] (4.10,0.98) .. controls (3.95,0.92) and (3.79,0.86) .. (3.63,0.83) .. controls (3.07,0.73) and (2.41,0.76) .. (1.97,0.81) -- (1.81,0.82);
+  \node[lab] at (2.94,0.96) {$\ctl{\lnot \mathit{MIX}} \land \lnot \mathit{stop}$};
+  \draw[] (4.84,1.04) .. controls (5.36,0.91) and (6.30,0.67) .. (6.89,0.53) -- (7.04,0.49);
+  \node[lab] at (5.94,1.03) {$\ctl{\lnot \mathit{MIX}} \land \mathit{stop}$};
+  \draw[] (7.04,0.36) .. controls (6.54,0.32) and (5.63,0.25) .. (4.85,0.22) .. controls (4.50,0.21) and (4.41,0.18) .. (4.06,0.22) .. controls (3.24,0.31) and (3.04,0.40) .. (2.25,0.61) .. controls (2.15,0.64) and (2.04,0.67) .. (1.94,0.70) -- (1.79,0.75);
+  \node[lab] at (4.46,0.35) {$\lnot \mathit{stop}$};
+  \draw[] (7.20,0.72) .. controls (7.09,1.02) and (7.17,1.33) .. (7.43,1.33) .. controls (7.65,1.33) and (7.74,1.12) .. (7.70,0.87) -- (7.66,0.72);
+  \node[lab] at (7.43,1.47) {$\mathit{stop}$};
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=1.5cm,landscape]{geometry}
+\usepackage{amsmath,amssymb,bm,xcolor,tikz,adjustbox}
+\renewcommand{\boldsymbol}{\bm}
+\input{tikz/preamble}
+\begin{document}
+\begin{figure}[p]\centering
+\adjustbox{max width=.48\linewidth}{\input{tikz/R1}}\hfill\adjustbox{max width=.48\linewidth}{\input{tikz/R9}}
+\par\medskip\begin{minipage}{\linewidth}\footnotesize
+R1: $G((\lnot l_1  \land  \mathit{start})  \to  X \ctl{V_0})$\\R9: $G(\mathit{stop}  \to  X \lnot \ctl{V_0})$
+\end{minipage}\par\bigskip
+\caption{Monitors of R1 and R9 alone.}
+\end{figure}
+\begin{figure}[p]\centering
+\adjustbox{max width=\linewidth,max totalheight=.85\textheight}{\input{tikz/R1_and_R9}}
+\caption{Deterministic monitor (Spot, all states accepting) of R1~$\land$~R9 in \texttt{liquid\_mixer\_paper\_prev.toml}. \textcolor{ctlc}{\textbf{Blue}}: actor outputs. $l_1, l_2$: level 1/2 reached; $t_{60}, t_{120}$: timer ends. \textcolor{badc}{Red}: a state where some actor output is allowed for some inputs but not for all; the dashed edge gives the refused letters.}
+\end{figure}
+\end{document}

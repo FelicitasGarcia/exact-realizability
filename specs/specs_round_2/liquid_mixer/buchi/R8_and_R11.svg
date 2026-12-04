@@ -1,0 +1,297 @@
+<svg
+ viewBox="0.00 0.00 1554.76 738.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 734)">
+
+
+<g id="node1" class="node">
+
+<ellipse fill="currentColor" stroke="currentColor" cx="2.88" cy="-454" rx="2.88" ry="2.88"/>
+</g>
+
+<g id="node2" class="node">
+
+<ellipse fill="none" stroke="currentColor" cx="64.76" cy="-454" rx="18" ry="18"/>
+<text fill="currentColor" text-anchor="middle" x="64.76" y="-450.6" font-family="Inter" font-size="13.00">q0</text>
+</g>
+
+<g id="edge1" class="edge">
+
+<path fill="none" stroke="currentColor" d="M5.87,-454C11.15,-454 25.98,-454 39.31,-454"/>
+<polygon fill="currentColor" stroke="currentColor" points="39.49,-456.45 46.49,-454 39.49,-451.55 39.49,-456.45"/>
+</g>
+
+<g id="edge2" class="edge">
+
+<path fill="none" stroke="currentColor" d="M58.48,-471.22C56.28,-484.06 58.38,-497 64.76,-497 69.95,-497 72.3,-488.46 71.82,-478.37"/>
+<polygon fill="currentColor" stroke="currentColor" points="74.24,-477.91 71.04,-471.22 69.37,-478.44 74.24,-477.91"/>
+<text fill="currentColor" text-anchor="start" x="29.76" y="-500.2" font-family="Inter" font-size="11.00">¬stop ∧ ¬t60</text>
+</g>
+
+<g id="node3" class="node">
+
+<ellipse fill="none" stroke="currentColor" cx="263.76" cy="-299" rx="18" ry="18"/>
+<text fill="currentColor" text-anchor="middle" x="263.76" y="-295.6" font-family="Inter" font-size="13.00">q1</text>
+</g>
+
+<g id="edge3" class="edge">
+
+<path fill="none" stroke="currentColor" d="M72.77,-437.85C78.97,-425.33 89.15,-408.41 102.76,-398 142.17,-367.86 167.66,-390.78 208.76,-363 225.37,-351.77 239.75,-334.07 249.49,-320.13"/>
+<polygon fill="currentColor" stroke="currentColor" points="251.73,-321.2 253.62,-314.03 247.67,-318.45 251.73,-321.2"/>
+<text fill="currentColor" text-anchor="start" x="124.76" y="-401.2" font-family="Inter" font-size="11.00">stop ∧ ¬t60</text>
+</g>
+
+<g id="node4" class="node">
+
+<ellipse fill="none" stroke="currentColor" cx="1072.26" cy="-429" rx="18" ry="18"/>
+<text fill="currentColor" text-anchor="middle" x="1072.26" y="-425.6" font-family="Inter" font-size="13.00">q2</text>
+</g>
+
+<g id="edge4" class="edge">
+
+<path fill="none" stroke="currentColor" d="M82.16,-459.36C115.68,-469.84 194.66,-492 262.76,-492 262.76,-492 262.76,-492 812.76,-492 902.21,-492 1004.24,-455.95 1048.64,-438.39"/>
+<polygon fill="currentColor" stroke="currentColor" points="1049.67,-440.62 1055.26,-435.74 1047.85,-436.07 1049.67,-440.62"/>
+<text fill="currentColor" text-anchor="start" x="444.26" y="-495.2" font-family="Inter" font-size="11.00">¬stop ∧ t60 ∧ ¬t120</text>
+</g>
+
+<g id="node5" class="node">
+
+<ellipse fill="none" stroke="currentColor" cx="1528.76" cy="-261" rx="18" ry="18"/>
+<text fill="currentColor" text-anchor="middle" x="1528.76" y="-257.6" font-family="Inter" font-size="13.00">q3</text>
+</g>
+
+<g id="edge5" class="edge">
+
+<path fill="none" stroke="currentColor" d="M67.53,-472C71.79,-512.16 83.68,-607.54 102.76,-633 151.05,-697.44 182.24,-718 262.76,-718 262.76,-718 262.76,-718 1330.76,-718 1520.24,-718 1529.65,-382.61 1528.46,-286.47"/>
+<polygon fill="currentColor" stroke="currentColor" points="1530.9,-286.16 1528.34,-279.2 1526,-286.24 1530.9,-286.16"/>
+<text fill="currentColor" text-anchor="start" x="784.26" y="-721.2" font-family="Inter" font-size="11.00">stop ∧ t60</text>
+</g>
+
+<g id="node6" class="node">
+
+<ellipse fill="none" stroke="currentColor" cx="1329.76" cy="-303" rx="18" ry="18"/>
+<text fill="currentColor" text-anchor="middle" x="1329.76" y="-299.6" font-family="Inter" font-size="13.00">q4</text>
+</g>
+
+<g id="edge6" class="edge">
+
+<path fill="none" stroke="currentColor" d="M71.64,-470.9C77.56,-485.87 87.94,-507.55 102.76,-522 159.96,-577.8 182.85,-604 262.76,-604 262.76,-604 262.76,-604 655.26,-604 939.37,-604 1063.06,-618.02 1267.76,-421 1269.67,-419.16 1300.26,-359.17 1317.38,-325.45"/>
+<polygon fill="currentColor" stroke="currentColor" points="1319.63,-326.44 1320.61,-319.08 1315.26,-324.22 1319.63,-326.44"/>
+<text fill="currentColor" text-anchor="start" x="605.76" y="-607.2" font-family="Inter" font-size="11.00">¬stop ∧ t60 ∧ t120</text>
+</g>
+
+<g id="edge7" class="edge">
+
+<path fill="none" stroke="currentColor" d="M245.29,-299.01C212.84,-299.97 142.92,-306.7 102.76,-345 79.69,-367 71.01,-403.9 67.74,-428.59"/>
+<polygon fill="currentColor" stroke="currentColor" points="65.27,-428.59 66.89,-435.83 70.14,-429.17 65.27,-428.59"/>
+<text fill="currentColor" text-anchor="start" x="102.76" y="-349.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">¬V2</text>
+<text fill="currentColor" text-anchor="start" x="125.76" y="-349.2" font-family="Inter" font-size="11.00"> ∧ ¬stop ∧ ¬t60</text>
+</g>
+
+<g id="edge9" class="edge">
+
+<path fill="none" stroke="currentColor" d="M281.82,-300.76C362.99,-309.31 718.05,-348.58 1003.76,-410 1018.62,-413.19 1035.05,-417.79 1047.97,-421.67"/>
+<polygon fill="currentColor" stroke="currentColor" points="1047.35,-424.04 1054.76,-423.73 1048.78,-419.35 1047.35,-424.04"/>
+<text fill="currentColor" text-anchor="start" x="583.76" y="-362.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">¬V2</text>
+<text fill="currentColor" text-anchor="start" x="606.76" y="-362.2" font-family="Inter" font-size="11.00"> ∧ ¬stop ∧ t60 ∧ ¬t120</text>
+</g>
+
+<g id="edge11" class="edge">
+
+<path fill="none" stroke="currentColor" d="M270.19,-281.99C282.87,-242.45 313.74,-147.3 318.76,-142 443.73,-10.1 544.31,-72.7 724.76,-94 847.98,-108.54 1163.58,-156.61 1267.76,-224 1289.53,-238.08 1306.69,-262.69 1317.19,-280.71"/>
+<polygon fill="currentColor" stroke="currentColor" points="1315.18,-282.13 1320.76,-287.02 1319.45,-279.72 1315.18,-282.13"/>
+<text fill="currentColor" text-anchor="start" x="744.76" y="-120.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">¬V2</text>
+<text fill="currentColor" text-anchor="start" x="767.76" y="-120.2" font-family="Inter" font-size="11.00"> ∧ ¬stop ∧ t60 ∧ t120</text>
+</g>
+
+<g id="node7" class="node">
+
+<ellipse fill="none" stroke="currentColor" cx="811.76" cy="-230" rx="18" ry="18"/>
+<text fill="currentColor" text-anchor="middle" x="811.76" y="-226.6" font-family="Inter" font-size="13.00">q5</text>
+</g>
+
+<g id="edge8" class="edge">
+
+<path fill="none" stroke="currentColor" d="M276.78,-286.4C286.96,-276.6 302.46,-263.59 318.76,-257 379.78,-232.32 593.43,-251.79 724.76,-242 745.81,-240.43 769.55,-236.99 786.75,-234.19"/>
+<polygon fill="currentColor" stroke="currentColor" points="787.19,-236.6 793.7,-233.04 786.39,-231.77 787.19,-236.6"/>
+<text fill="currentColor" text-anchor="start" x="447.26" y="-248.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">¬V2</text>
+<text fill="currentColor" text-anchor="start" x="470.26" y="-248.2" font-family="Inter" font-size="11.00"> ∧ stop ∧ ¬t60</text>
+</g>
+
+<g id="node8" class="node">
+
+<ellipse fill="none" stroke="currentColor" cx="496.76" cy="-128" rx="18" ry="18"/>
+<text fill="currentColor" text-anchor="middle" x="496.76" y="-124.6" font-family="Inter" font-size="13.00">q6</text>
+</g>
+
+<g id="edge10" class="edge">
+
+<path fill="none" stroke="currentColor" d="M269.45,-281.85C276.51,-259.03 292,-218.79 318.76,-195 363.57,-155.15 434.46,-138.06 471.46,-131.54"/>
+<polygon fill="currentColor" stroke="currentColor" points="472.32,-133.88 478.82,-130.31 471.51,-129.05 472.32,-133.88"/>
+<text fill="currentColor" text-anchor="start" x="318.76" y="-199.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">¬V2</text>
+<text fill="currentColor" text-anchor="start" x="341.76" y="-199.2" font-family="Inter" font-size="11.00"> ∧ stop ∧ t60</text>
+</g>
+
+<g id="edge14" class="edge">
+
+<path fill="none" stroke="currentColor" d="M1059.76,-442.32C1047.34,-455.78 1026.3,-476.12 1003.76,-487 952.82,-511.59 935.08,-505.64 878.76,-511 453.04,-551.5 402.77,-520.61 228.76,-510 172.52,-506.57 152.75,-522 102.76,-496 93.42,-491.14 85.35,-482.87 79.16,-474.94"/>
+<polygon fill="currentColor" stroke="currentColor" points="80.92,-473.2 74.8,-469.01 76.97,-476.1 80.92,-473.2"/>
+<text fill="currentColor" text-anchor="start" x="429.76" y="-535.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">V2</text>
+<text fill="currentColor" text-anchor="start" x="445.76" y="-535.2" font-family="Inter" font-size="11.00"> ∧ ¬stop ∧ ¬t60 ∧ t120</text>
+</g>
+
+<g id="edge13" class="edge">
+
+<path fill="none" stroke="currentColor" d="M1054.11,-427.4C1023.1,-424.48 955.62,-418.05 898.76,-412 639.82,-384.45 564.14,-416.16 318.76,-329 307.15,-324.88 295.09,-318.42 285.32,-312.54"/>
+<polygon fill="currentColor" stroke="currentColor" points="286.5,-310.39 279.26,-308.8 283.93,-314.56 286.5,-310.39"/>
+<text fill="currentColor" text-anchor="start" x="608.26" y="-403.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">V2</text>
+<text fill="currentColor" text-anchor="start" x="624.26" y="-403.2" font-family="Inter" font-size="11.00"> ∧ stop ∧ ¬t60</text>
+</g>
+
+<g id="edge12" class="edge">
+
+<path fill="none" stroke="currentColor" d="M1057.28,-439.58C1043.59,-454.15 1048.59,-472 1072.26,-472 1092.97,-472 1099.38,-458.33 1091.5,-445.16"/>
+<polygon fill="currentColor" stroke="currentColor" points="1093.43,-443.66 1087.24,-439.58 1089.54,-446.63 1093.43,-443.66"/>
+<text fill="currentColor" text-anchor="start" x="1020.26" y="-476.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">V2</text>
+<text fill="currentColor" text-anchor="start" x="1036.26" y="-476.2" font-family="Inter" font-size="11.00"> ∧ ¬stop ∧ ¬t120</text>
+</g>
+
+<g id="edge15" class="edge">
+
+<path fill="none" stroke="currentColor" d="M1090.24,-430.61C1124.46,-433.35 1203.87,-437.17 1267.76,-421 1374.71,-393.93 1406.31,-382.98 1490.76,-312 1500.61,-303.72 1509.22,-292.29 1515.64,-282.35"/>
+<polygon fill="currentColor" stroke="currentColor" points="1517.73,-283.62 1519.36,-276.39 1513.58,-281.03 1517.73,-283.62"/>
+<text fill="currentColor" text-anchor="start" x="1287.76" y="-419.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">V2</text>
+<text fill="currentColor" text-anchor="start" x="1303.76" y="-419.2" font-family="Inter" font-size="11.00"> ∧ stop ∧ t60</text>
+</g>
+
+<g id="edge16" class="edge">
+
+<path fill="none" stroke="currentColor" d="M1089.46,-423.58C1123.57,-411.86 1204.82,-382.36 1267.76,-347 1282.49,-338.72 1297.92,-327.56 1309.58,-318.56"/>
+<polygon fill="currentColor" stroke="currentColor" points="1311.31,-320.32 1315.3,-314.07 1308.28,-316.46 1311.31,-320.32"/>
+<text fill="currentColor" text-anchor="start" x="1140.76" y="-407.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">V2</text>
+<text fill="currentColor" text-anchor="start" x="1156.76" y="-407.2" font-family="Inter" font-size="11.00"> ∧ ¬stop ∧ t60 ∧ t120</text>
+</g>
+
+<g id="edge17" class="edge">
+
+<path fill="none" stroke="currentColor" d="M1523.71,-243.47C1509.07,-184.95 1453.1,0 1330.76,0 262.76,0 262.76,0 262.76,0 74.33,0 64.17,-333.19 65.13,-428.7"/>
+<polygon fill="currentColor" stroke="currentColor" points="62.68,-428.96 65.23,-435.92 67.58,-428.89 62.68,-428.96"/>
+<text fill="currentColor" text-anchor="start" x="758.76" y="-4.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">¬V2</text>
+<text fill="currentColor" text-anchor="start" x="781.76" y="-4.2" font-family="Inter" font-size="11.00"> ∧ ¬stop ∧ ¬t60</text>
+</g>
+
+<g id="edge19" class="edge">
+
+<path fill="none" stroke="currentColor" d="M1510.94,-257.62C1484.75,-253.06 1432.95,-246.94 1391.76,-260 1375.56,-265.14 1359.95,-276.29 1348.58,-285.96"/>
+<polygon fill="currentColor" stroke="currentColor" points="1346.67,-284.37 1343.04,-290.83 1349.91,-288.05 1346.67,-284.37"/>
+<text fill="currentColor" text-anchor="start" x="1391.76" y="-264.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">¬V2</text>
+<text fill="currentColor" text-anchor="start" x="1414.76" y="-264.2" font-family="Inter" font-size="11.00"> ∧ ¬stop ∧ t60</text>
+</g>
+
+<g id="edge18" class="edge">
+
+<path fill="none" stroke="currentColor" d="M1512.31,-253.28C1505.82,-250.43 1498.09,-247.52 1490.76,-246 1239.82,-193.99 925.48,-218.85 836.95,-227.47"/>
+<polygon fill="currentColor" stroke="currentColor" points="836.51,-225.05 829.79,-228.18 836.99,-229.93 836.51,-225.05"/>
+<text fill="currentColor" text-anchor="start" x="1154.76" y="-222.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">¬V2</text>
+<text fill="currentColor" text-anchor="start" x="1177.76" y="-222.2" font-family="Inter" font-size="11.00"> ∧ stop ∧ ¬t60</text>
+</g>
+
+<g id="edge20" class="edge">
+
+<path fill="none" stroke="currentColor" d="M1517.8,-246.67C1511.16,-238.3 1501.67,-228.37 1490.76,-223 1183.23,-71.7 1066.63,-158.33 724.76,-134 651.09,-128.76 563.68,-127.97 522.09,-127.93"/>
+<polygon fill="currentColor" stroke="currentColor" points="521.87,-125.48 514.87,-127.93 521.87,-130.38 521.87,-125.48"/>
+<text fill="currentColor" text-anchor="start" x="1026.76" y="-138.2" font-family="Inter" font-weight="bold" font-size="11.00" fill="#1d5fd8">¬V2</text>
+<text fill="currentColor" text-anchor="start" x="1049.76" y="-138.2" font-family="Inter" font-size="11.00"> ∧ stop ∧ t60</text>
+</g>
+
+<g id="edge21" class="edge">
+
+<path fill="none" stroke="currentColor" d="M1319.56,-317.96C1310.21,-333.81 1295.97,-359.82 1287.76,-384 1272.34,-429.39 1291.87,-448.56 1267.76,-490 1210.76,-587.99 1186.62,-655 1073.26,-655 262.76,-655 262.76,-655 262.76,-655 183.84,-655 153.97,-638.05 102.76,-578 78.78,-549.88 70.34,-506.68 67.37,-479.41"/>
+<polygon fill="currentColor" stroke="currentColor" points="69.78,-478.89 66.67,-472.16 64.9,-479.37 69.78,-478.89"/>
+<text fill="currentColor" text-anchor="start" x="619.26" y="-658.2" font-family="Inter" font-size="11.00">¬stop ∧ ¬t60</text>
+</g>
+
+<g id="edge22" class="edge">
+
+<path fill="none" stroke="currentColor" d="M1311.5,-303.57C1263.01,-305.16 1121.43,-309.55 1003.76,-311 739.73,-314.25 673.79,-302.24 409.76,-299 367.47,-298.48 318.25,-298.64 289.4,-298.82"/>
+<polygon fill="currentColor" stroke="currentColor" points="289.15,-296.37 282.17,-298.86 289.19,-301.27 289.15,-296.37"/>
+<text fill="currentColor" text-anchor="start" x="780.76" y="-314.2" font-family="Inter" font-size="11.00">stop ∧ ¬t60</text>
+</g>
+
+<g id="edge24" class="edge">
+
+<path fill="none" stroke="currentColor" d="M1347.77,-300.82C1377.21,-296.85 1439.45,-287.57 1490.76,-274 1495.45,-272.76 1500.39,-271.2 1505.08,-269.6"/>
+<polygon fill="currentColor" stroke="currentColor" points="1505.94,-271.9 1511.72,-267.26 1504.31,-267.28 1505.94,-271.9"/>
+<text fill="currentColor" text-anchor="start" x="1413.76" y="-297.2" font-family="Inter" font-size="11.00">stop ∧ t60</text>
+</g>
+
+<g id="edge23" class="edge">
+
+<path fill="none" stroke="currentColor" d="M1315.3,-314.45C1303.67,-328.85 1308.49,-346 1329.76,-346 1348.04,-346 1354.17,-333.34 1348.15,-320.63"/>
+<polygon fill="currentColor" stroke="currentColor" points="1350.04,-319.04 1344.22,-314.45 1345.9,-321.67 1350.04,-319.04"/>
+<text fill="currentColor" text-anchor="start" x="1298.76" y="-349.2" font-family="Inter" font-size="11.00">¬stop ∧ t60</text>
+</g>
+
+<g id="edge25" class="edge">
+
+<path fill="none" stroke="currentColor" d="M794.72,-236.37C777.54,-243.09 749.41,-253.84 724.76,-262 478.82,-343.47 175.31,-425.04 89.4,-447.78"/>
+<polygon fill="currentColor" stroke="currentColor" points="88.59,-445.46 82.45,-449.62 89.84,-450.2 88.59,-445.46"/>
+<text fill="currentColor" text-anchor="start" x="329.26" y="-386.2" font-family="Inter" font-size="11.00">¬stop ∧ ¬t60</text>
+</g>
+
+<g id="edge27" class="edge">
+
+<path fill="none" stroke="currentColor" d="M828.27,-237.27C862.34,-253.69 945.37,-296.22 1003.76,-347 1024.83,-365.32 1044.58,-390.65 1057.21,-408.3"/>
+<polygon fill="currentColor" stroke="currentColor" points="1055.5,-410.11 1061.53,-414.42 1059.5,-407.29 1055.5,-410.11"/>
+<text fill="currentColor" text-anchor="start" x="898.76" y="-350.2" font-family="Inter" font-size="11.00">¬stop ∧ t60 ∧ ¬t120</text>
+</g>
+
+<g id="edge29" class="edge">
+
+<path fill="none" stroke="currentColor" d="M829.63,-232.39C905.57,-243.13 1215.78,-287.02 1304.78,-299.61"/>
+<polygon fill="currentColor" stroke="currentColor" points="1304.48,-302.04 1311.75,-300.59 1305.17,-297.19 1304.48,-302.04"/>
+<text fill="currentColor" text-anchor="start" x="1023.76" y="-275.2" font-family="Inter" font-size="11.00">¬stop ∧ t60 ∧ t120</text>
+</g>
+
+<g id="edge26" class="edge">
+
+<path fill="none" stroke="currentColor" d="M795.99,-239.29C778.47,-254.08 783.73,-273 811.76,-273 836.73,-273 843.62,-257.99 832.46,-244.26"/>
+<polygon fill="currentColor" stroke="currentColor" points="834.2,-242.53 827.53,-239.29 830.72,-245.99 834.2,-242.53"/>
+<text fill="currentColor" text-anchor="start" x="780.76" y="-276.2" font-family="Inter" font-size="11.00">stop ∧ ¬t60</text>
+</g>
+
+<g id="edge28" class="edge">
+
+<path fill="none" stroke="currentColor" d="M793.47,-228.97C747.2,-226 621.52,-216.6 583.76,-200 555.89,-187.75 529.99,-163.61 514.05,-146.67"/>
+<polygon fill="currentColor" stroke="currentColor" points="515.58,-144.72 509.03,-141.23 511.97,-148.04 515.58,-144.72"/>
+<text fill="currentColor" text-anchor="start" x="626.76" y="-227.2" font-family="Inter" font-size="11.00">stop ∧ t60</text>
+</g>
+
+<g id="edge30" class="edge">
+
+<path fill="none" stroke="currentColor" d="M478.53,-126.39C446.13,-124 374.37,-121.75 318.76,-142 207.97,-182.33 168.43,-198.08 102.76,-296 75.33,-336.9 68.11,-395.6 66.29,-428.73"/>
+<polygon fill="currentColor" stroke="currentColor" points="63.84,-428.68 65.96,-435.79 68.73,-428.91 63.84,-428.68"/>
+<text fill="currentColor" text-anchor="start" x="228.76" y="-180.2" font-family="Inter" font-size="11.00">¬stop ∧ ¬t60</text>
+</g>
+
+<g id="edge32" class="edge">
+
+<path fill="none" stroke="currentColor" d="M514.9,-130.16C552.82,-135.02 646.68,-147.43 724.76,-161 967.36,-203.17 1035.74,-188.54 1267.76,-271 1281.51,-275.89 1296.02,-283.39 1307.43,-289.9"/>
+<polygon fill="currentColor" stroke="currentColor" points="1306.48,-292.18 1313.76,-293.59 1308.95,-287.95 1306.48,-292.18"/>
+<text fill="currentColor" text-anchor="start" x="920.26" y="-205.2" font-family="Inter" font-size="11.00">¬stop ∧ t60</text>
+</g>
+
+<g id="edge31" class="edge">
+
+<path fill="none" stroke="currentColor" d="M513.71,-134.35C530.81,-140.98 558.87,-151.31 583.76,-158 645.38,-174.55 664.52,-163.98 724.76,-185 748.08,-193.13 772.88,-206.7 789.83,-216.82"/>
+<polygon fill="currentColor" stroke="currentColor" points="788.88,-219.11 796.14,-220.64 791.42,-214.92 788.88,-219.11"/>
+<text fill="currentColor" text-anchor="start" x="623.26" y="-188.2" font-family="Inter" font-size="11.00">stop ∧ ¬t60</text>
+</g>
+
+<g id="edge33" class="edge">
+
+<path fill="none" stroke="currentColor" d="M481.2,-137.72C465.02,-152.44 470.21,-171 496.76,-171 520.2,-171 526.99,-156.53 517.13,-143.02"/>
+<polygon fill="currentColor" stroke="currentColor" points="518.84,-141.25 512.32,-137.72 515.21,-144.55 518.84,-141.25"/>
+<text fill="currentColor" text-anchor="start" x="469.26" y="-174.2" font-family="Inter" font-size="11.00">stop ∧ t60</text>
+</g>
+</g>
+</svg>
