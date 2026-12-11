@@ -18,6 +18,7 @@ class Entry:
     hoa: str = ''                  # path to a .hoa file, relative to the spec file
     cstr: list = field(default_factory=list)
     description: str = ''
+    fretish: str = ''              # the original FRETish sentence, when the spec comes from FRET
 
 
 @dataclass
@@ -25,13 +26,18 @@ class Spec:
     name: str
     path: Path
     entries: list
+    note: str = ''                 # how the spec was produced, written as a comment by fret.to_toml
 
     def of_kind(self, *kinds):
         return [e for e in self.entries if e.kind in kinds]
 
 
 def load_spec(path):
+    """A Spec from a TOML file, or from a FRET JSON export (see fret.py)."""
     path = Path(path)
+    if path.suffix == '.json':
+        from .fret import load_fret
+        return load_fret(path)
     with open(path, 'rb') as fh:
         data = tomllib.load(fh)
     entries = []

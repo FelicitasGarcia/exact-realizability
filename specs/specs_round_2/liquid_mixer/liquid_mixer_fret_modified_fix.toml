@@ -1,0 +1,101 @@
+name = "Liquid_mixer (FRET export, responses one step later, fixed)"
+# Generated from a FRET export. Formulas are FRET's own (ftInfAUExpanded), with every output read one step later
+# (p becomes X p): the response comes at the next timepoint, and the actor commits it from the inputs seen so far.
+# Fix (as Fig. 5 does for R1): the emergency button has priority, so the triggers of LM-001, LM-003, LM-006 and LM-008
+# get !emergency_button. Without it these conflict with LM-009, LM-010, LM-012 and LM-011 when trigger and stop arrive together.
+
+[[entry]]
+id = "LM-001"
+kind = "requirement"
+ltl = "(G(((!((start_button & !emergency_button)) & X((start_button & !emergency_button))) -> X((!(liquid_level_1) -> X(valve_0))))) & ((start_button & !emergency_button) -> (!(liquid_level_1) -> X(valve_0))))"
+cstr = ["valve_0"]
+description = "While not liquid level 1 is reached, when start button is pressed the liquid mixer components shall open valve 0"
+fretish = "when start_button liquid_mixer shall immediately satisfy if ! liquid_level_1 then valve_0"
+
+[[entry]]
+id = "LM-002"
+kind = "requirement"
+ltl = "(G(((!(liquid_level_1) & X(liquid_level_1)) -> X(!(X(valve_0))))) & (liquid_level_1 -> !(X(valve_0))))"
+cstr = ["valve_0"]
+description = "When liquid level 1 is reached occurs, the liquid mixer controller shall close valve 0"
+fretish = "when liquid_level_1 liquid_mixer shall immediately satisfy ! valve_0"
+
+[[entry]]
+id = "LM-003"
+kind = "requirement"
+ltl = "(G(((!((liquid_level_1 & !emergency_button)) & X((liquid_level_1 & !emergency_button))) -> X((emergency_button R ((!(liquid_level_2) -> X(valve_1)) | emergency_button))))) & ((liquid_level_1 & !emergency_button) -> (emergency_button R ((!(liquid_level_2) -> X(valve_1)) | emergency_button))))"
+cstr = ["valve_1"]
+description = "While not liquid level 2 is reached, when liquid level 1 is reached the liquid mixer controller shall open valve 1 until emergency button is pressed."
+fretish = "when liquid_level_1 the liquid_mixer shall until emergency_button satisfy if ! liquid_level_2 then valve_1"
+
+[[entry]]
+id = "LM-004"
+kind = "requirement"
+ltl = "(G(((!(liquid_level_2) & X(liquid_level_2)) -> X(!(X(valve_1))))) & (liquid_level_2 -> !(X(valve_1))))"
+cstr = ["valve_1"]
+description = "When liquid level 2 is reached occurs, the liquid mixer controller shall close valve 1."
+fretish = "when liquid_level_2 the liquid_mixer shall immediately satisfy !valve_1"
+
+[[entry]]
+id = "LM-005"
+kind = "requirement"
+ltl = "(G(((!(liquid_level_2) & X(liquid_level_2)) -> X(X(timer_60sec_start)))) & (liquid_level_2 -> X(timer_60sec_start)))"
+cstr = ["timer_60sec_start"]
+description = "When liquid level 2 is reached occurs, the 60 sec timer shall start."
+fretish = "when liquid_level_2 the liquid_mixer shall immediately satisfy timer_60sec_start"
+
+[[entry]]
+id = "LM-006"
+kind = "requirement"
+ltl = "(G(((!((liquid_level_2 & !emergency_button)) & X((liquid_level_2 & !emergency_button))) -> X(((timer_60sec_expire | emergency_button) R (X(stirring_motor) | (timer_60sec_expire | emergency_button)))))) & ((liquid_level_2 & !emergency_button) -> ((timer_60sec_expire | emergency_button) R (X(stirring_motor) | (timer_60sec_expire | emergency_button)))))"
+cstr = ["stirring_motor"]
+description = "When liquid level 2 is reached happens, liquid mixer controller shall start stirring motor until 60 second timer expires or emergency button is pressed."
+fretish = "when liquid_level_2, the liquid_mixer shall until (timer_60sec_expire | emergency_button) satisfy stirring_motor"
+
+[[entry]]
+id = "LM-007"
+kind = "requirement"
+ltl = "(G(((!(timer_60sec_expire) & X(timer_60sec_expire)) -> X(X(timer_120sec_start)))) & (timer_60sec_expire -> X(timer_120sec_start)))"
+cstr = ["timer_120sec_start"]
+description = "When 60 second timer expires occurs, the 120 sec timer shall start."
+fretish = "when timer_60sec_expire the liquid_mixer shall immediately satisfy timer_120sec_start"
+
+[[entry]]
+id = "LM-008"
+kind = "requirement"
+ltl = "(G(((!((timer_60sec_expire & !emergency_button)) & X((timer_60sec_expire & !emergency_button))) -> X(((timer_120sec_expire | emergency_button) R (X(valve_2) | (timer_120sec_expire | emergency_button)))))) & ((timer_60sec_expire & !emergency_button) -> ((timer_120sec_expire | emergency_button) R (X(valve_2) | (timer_120sec_expire | emergency_button)))))"
+cstr = ["valve_2"]
+description = "When 60 second timer expires happens, the liquid mixer controller shall open valve 2 until 120 sec timer expires or emergency button is pressed."
+fretish = "when timer_60sec_expire, the liquid_mixer shall until (timer_120sec_expire | emergency_button) satisfy valve_2"
+
+[[entry]]
+id = "LM-009"
+kind = "requirement"
+ltl = "(G(((!(emergency_button) & X(emergency_button)) -> X(!(X(valve_0))))) & (emergency_button -> !(X(valve_0))))"
+cstr = ["valve_0"]
+description = "When emergency button is pressed occurs, the liquid mixer controller shall close valve 0."
+fretish = "when emergency_button, the liquid_mixer shall immediately satisfy ! valve_0"
+
+[[entry]]
+id = "LM-010"
+kind = "requirement"
+ltl = "(G(((!(emergency_button) & X(emergency_button)) -> X(!(X(valve_1))))) & (emergency_button -> !(X(valve_1))))"
+cstr = ["valve_1"]
+description = "When emergency button is pressed occurs, the liquid mixer controller shall close valve 1."
+fretish = "when emergency_button the liquid_mixer shall immediately satisfy ! valve_1"
+
+[[entry]]
+id = "LM-011"
+kind = "requirement"
+ltl = "(G(((!(emergency_button) & X(emergency_button)) -> X(!(X(valve_2))))) & (emergency_button -> !(X(valve_2))))"
+cstr = ["valve_2"]
+description = "When emergency button is pressed occurs, the liquid mixer controller shall close valve 2."
+fretish = "when emergency_button the liquid_mixer shall immediately satisfy ! valve_2"
+
+[[entry]]
+id = "LM-012"
+kind = "requirement"
+ltl = "(G(((!(emergency_button) & X(emergency_button)) -> X(!(X(stirring_motor))))) & (emergency_button -> !(X(stirring_motor))))"
+cstr = ["stirring_motor"]
+description = "when emergency_button the liquid_mixer shall immediately satisfy ! stirring_motor"
+fretish = "when emergency_button the liquid_mixer shall immediately satisfy ! stirring_motor"

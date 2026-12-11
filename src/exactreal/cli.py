@@ -1,6 +1,7 @@
 """Command line: generate the automata of a spec and check it.
 
     exactreal hoa   SPEC [--out DIR]
+    exactreal fret  EXPORT.json [--only ID,ID] [--delay-outputs] [--out SPEC.toml]
     exactreal check SPEC [--hoa-dir DIR] [--source auto|spot|files] [--notion exact|standard|both]
                          [--with-assumptions] [--goals R01,R08] [--no-witness] [--no-color]
 """
@@ -11,6 +12,7 @@ import sys
 from pathlib import Path
 
 from .realizability import check, minimal_conflicts
+from .fret import load_fret, to_toml
 from .spec import build_automata, goals_and_domain, load_spec
 from .translate import SpotNotFound, ltl_to_hoa, spot_backend, with_controllable
 
@@ -93,6 +95,16 @@ def cmd_hoa(args):
         print(f'{paint(e.id, "bold", "green")}: {paint(out / (e.id + ".hoa"), "dim")}')
 
 
+def cmd_fret(args):
+    spec = load_fret(args.export, args.only.split(',') if args.only else None, args.delay_outputs)
+    text = to_toml(spec)
+    if args.out:
+        Path(args.out).write_text(text)
+        print(f'{paint(len(spec.entries), "bold")} entries from {args.export} written to {paint(args.out, "dim")}')
+    else:
+        print(text)
+
+
 def cmd_check(args):
     spec = load_spec(args.spec)
     automata, where = build_automata(spec, args.hoa_dir, args.source)
@@ -156,8 +168,16 @@ def main(argv=None):
     h.add_argument('--out', help='output folder (default: build/<spec name>)')
     h.set_defaults(func=cmd_hoa)
 
+    f = sub.add_parser('fret', help='turn a FRET JSON export (requirements and variables) into a spec, using FRET\'s own LTL')
+    f.add_argument('export', help='the JSON file from FRET (Export -> JSON)')
+    f.add_argument('--only', help='keep only these requirement ids, e.g. FSM-002,FSM-003')
+    f.add_argument('--delay-outputs', action='store_true',
+                   help='read every output one step later (p becomes X p): the response comes at the next timepoint')
+    f.add_argument('--out', help='write the spec TOML here (default: print it)')
+    f.set_defaults(func=cmd_fret)
+
     c = sub.add_parser('check', help='check realizability and find minimal sets of goals that are not realizable together')
-    c.add_argument('spec')
+    c.add_argument('spec', help='a spec .toml, or a FRET JSON export')
     c.add_argument('--hoa-dir', help='folder with <id>.hoa files (used when Spot is not installed)')
     c.add_argument('--source', choices=['auto', 'spot', 'files'], default='auto')
     c.add_argument('--notion', choices=['exact', 'standard', 'both'], default='both')
@@ -166,7 +186,7 @@ def main(argv=None):
     c.add_argument('--goals', help='check only these goals together, e.g. R01,R08 (prints the conflict-inducing condition)')
     c.add_argument('--no-witness', dest='witness', action='store_false',
                    help='do not print the conflict-inducing condition of each exact set')
-    for sp in (h, c):      # also accepted after the command; SUPPRESS keeps the global value
+    for sp in (h, f, c):      # also accepted after the command; SUPPRESS keeps the global value
         sp.add_argument('--no-color', action='store_true', default=argparse.SUPPRESS, help='turn colors off')
     c.set_defaults(func=cmd_check)
 

@@ -99,6 +99,30 @@ Conventions:
 - If a variable with several values is encoded as several propositions (as with the autopilot modes), list all of
   them in `cstr`.
 
+## From FRET
+
+FRET already formalizes every requirement, so there is no need to translate FRETish by hand. In FRET, export the
+project with **Export -> JSON** and keep both the requirements and the variables. Then:
+
+```bash
+exactreal fret export.json --out specs/my_project.toml   # inspect the spec: FRET's LTL in Spot syntax
+exactreal check export.json                              # or check the export directly
+exactreal fret export.json --only FSM-002,FSM-003 --out spec.toml   # keep some requirements
+exactreal fret export.json --delay-outputs --out spec.toml          # responses one step later (see below)
+```
+
+- The formula of each requirement is FRET's own `semantics.ftInfAUExpanded` (future-time LTL over infinite traces).
+  Bounded operators (`F[0,5]`, `G[0,5]`) are expanded into `X` chains.
+- `cstr` is the set of **Output** variables the requirement mentions, as FRET declares them. Everything else is an input.
+- A variable compared with constants (`state = ap_standby_state`, where the constant is an Internal variable with a numeric
+  assignment) becomes one proposition per constant, plus a domain entry `D_<variable>` saying that exactly one holds.
+- Not supported, and rejected with a message: arithmetic, past-time operators and finite-trace formulas (`LAST`).
+
+FRET formulas let an output respond in the same step as the inputs that trigger it, while the check has the actor commit
+its outputs before it sees that step's inputs. A requirement such as `G(trigger -> output)` is therefore not exactly
+realizable on its own when `trigger` is an input. `--delay-outputs` reads every output one step later (`p` becomes `X p`, inputs keep their own step), which models
+a controller that reacts at the next timepoint. The `*_fret_modified.toml` specs are generated this way.
+
 ## What a step means
 
 At each step the actor commits its outputs before it sees that step's inputs.
