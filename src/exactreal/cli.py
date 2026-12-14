@@ -2,6 +2,7 @@
 
     exactreal hoa   SPEC [--out DIR]
     exactreal fret  EXPORT.json [--only ID,ID] [--delay-outputs] [--out SPEC.toml]
+    exactreal acore SPEC_FILE_OR_DIR [--out SPEC.toml | DIR]
     exactreal check SPEC [--hoa-dir DIR] [--source auto|spot|files] [--notion exact|standard|both]
                          [--with-assumptions] [--goals R01,R08] [--no-witness] [--no-color]
 """
@@ -12,6 +13,7 @@ import sys
 from pathlib import Path
 
 from .realizability import check, minimal_conflicts
+from .acore import convert_dir, load_acore
 from .fret import load_fret, to_toml
 from .spec import build_automata, goals_and_domain, load_spec
 from .translate import SpotNotFound, ltl_to_hoa, spot_backend, with_controllable
@@ -105,6 +107,25 @@ def cmd_fret(args):
         print(text)
 
 
+def cmd_acore(args):
+    src = Path(args.source)
+    if src.is_dir():
+        out = Path(args.out or 'specs/acore')
+        written, skipped = convert_dir(src, out)
+        for name, target in written.items():
+            print(f'{paint(name, "bold", "green")}: {paint(target, "dim")}')
+        for name, reason in skipped.items():
+            print(f'{paint(name, "bold", "yellow")}: {paint("skipped", "yellow")} ({reason})')
+        print(f'{paint(len(written), "bold")} converted, {paint(len(skipped), "bold")} skipped')
+        return
+    text = to_toml(load_acore(src))
+    if args.out:
+        Path(args.out).write_text(text)
+        print(f'{src} written to {paint(args.out, "dim")}')
+    else:
+        print(text)
+
+
 def cmd_check(args):
     spec = load_spec(args.spec)
     automata, where = build_automata(spec, args.hoa_dir, args.source)
@@ -176,6 +197,11 @@ def main(argv=None):
     f.add_argument('--out', help='write the spec TOML here (default: print it)')
     f.set_defaults(func=cmd_fret)
 
+    a = sub.add_parser('acore', help='turn ACoRe benchmark specs (-ins/-outs/-d/-g) into specs; only safety specs with outputs')
+    a.add_argument('source', help='an ACoRe `spec` file, or a folder: every `spec` file below it is converted')
+    a.add_argument('--out', help='for a file: the spec TOML (default: print it); for a folder: the output folder (default: specs/acore)')
+    a.set_defaults(func=cmd_acore)
+
     c = sub.add_parser('check', help='check realizability and find minimal sets of goals that are not realizable together')
     c.add_argument('spec', help='a spec .toml, or a FRET JSON export')
     c.add_argument('--hoa-dir', help='folder with <id>.hoa files (used when Spot is not installed)')
@@ -186,7 +212,7 @@ def main(argv=None):
     c.add_argument('--goals', help='check only these goals together, e.g. R01,R08 (prints the conflict-inducing condition)')
     c.add_argument('--no-witness', dest='witness', action='store_false',
                    help='do not print the conflict-inducing condition of each exact set')
-    for sp in (h, f, c):      # also accepted after the command; SUPPRESS keeps the global value
+    for sp in (h, f, a, c):      # also accepted after the command; SUPPRESS keeps the global value
         sp.add_argument('--no-color', action='store_true', default=argparse.SUPPRESS, help='turn colors off')
     c.set_defaults(func=cmd_check)
 

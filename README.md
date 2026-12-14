@@ -123,6 +123,17 @@ its outputs before it sees that step's inputs. A requirement such as `G(trigger 
 realizable on its own when `trigger` is an input. `--delay-outputs` reads every output one step later (`p` becomes `X p`, inputs keep their own step), which models
 a controller that reacts at the next timepoint. The `*_fret_modified.toml` specs are generated this way.
 
+## From the ACoRe benchmark
+
+`exactreal acore` converts specs of the ACoRe goal-conflict benchmark (`-ins='h,m' -outs='p' -d='...' -g='...'`),
+the benchmark of the *Unavoidable Boundary Conditions* paper. Only safety specs that declare outputs are converted;
+the others are listed with the reason. See [specs/acore/README.md](specs/acore/README.md).
+
+```bash
+exactreal acore specs/acore/original/specification --out specs/acore
+exactreal acore path/to/spec --out spec.toml
+```
+
 ## What a step means
 
 At each step the actor commits its outputs before it sees that step's inputs.

@@ -1,0 +1,25 @@
+name = "rrcs (ACoRe benchmark)"
+# Generated from the ACoRe benchmark (specs/acore/original/specification/without_genuine/rrcs/spec). Inputs: ta, tc, ca, cc; outputs: go.
+# Formulas are verbatim; every goal owns all the outputs.
+
+[[entry]]
+id = "G1"
+kind = "requirement"
+ltl = "G (tc -> !cc)"
+cstr = ["go"]
+
+[[entry]]
+id = "G2"
+kind = "requirement"
+ltl = "G (ta -> !go)"
+cstr = ["go"]
+
+[[entry]]
+id = "D1"
+kind = "domain"
+ltl = "G ((ta -> X(tc)) && (X(tc) -> ta))"
+
+[[entry]]
+id = "D2"
+kind = "domain"
+ltl = "G (X(cc) -> (ca && go))"
