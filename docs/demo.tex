@@ -5,23 +5,10 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage[inline]{enumitem}
-\usepackage[dvipsnames]{xcolor}
 \usepackage{titlesec}
-\usepackage[most]{tcolorbox}
-\usepackage{tikz}
-\usetikzlibrary{automata, positioning, arrows.meta}
-
-% ---------------------------------------------------------------
-% Colors
-% ---------------------------------------------------------------
-\definecolor{defblue}{HTML}{A9C8EE}
-\definecolor{thmorange}{HTML}{A9C8EE}
-\definecolor{algogreen}{HTML}{A9C8EE}
-\definecolor{notegray}{HTML}{A9C8EE}
-\definecolor{lemyellow}{HTML}{A9C8EE}
-\definecolor{badred}{HTML}{A9C8EE}
-\definecolor{casepurple}{HTML}{3F6FB5}   % darker, used for text
-\definecolor{badtext}{HTML}{3F6FB5}      % darker, used for text
+\usepackage{algorithm}
+\usepackage{float}
+\usepackage{algpseudocode}
 
 % ---------------------------------------------------------------
 % Macros
@@ -30,223 +17,544 @@
 \newcommand{\pref}{\mathit{pref}}
 \newcommand{\Mon}{\mathit{Mon}}
 \newcommand{\Ctrl}{\mathit{Ctrl}}
-\newcommand{\State}{\mathit{State}}
+\newcommand{\States}{\mathit{State}}
 \newcommand{\Path}{\mathit{Path}}
+\newcommand{\Pathfin}{\mathit{Path}_{\mathit{fin}}}
+\newcommand{\Pathinf}{\mathit{Path}_{\omega}}
 \newcommand{\Voc}{\mathit{Voc}}
 \newcommand{\Init}{\mathit{Init}}
 \newcommand{\Next}{\mathit{Next}}
+\newcommand{\NextHat}{\widehat{\mathit{Next}}}
 \newcommand{\Out}{\mathit{Out}}
 \newcommand{\Run}{\mathit{Run}}
-\newcommand{\RUN}{\mathit{RUN}}
 \newcommand{\Beh}{\mathit{Behaviour}}
+\newcommand{\Resp}{\mathit{Resp}}
 \newcommand{\Ag}{\mathit{Ag}}
 \newcommand{\ag}{\mathit{ag}}
 \newcommand{\dhat}{\hat{\delta}}
-\newcommand{\cl}{\mathit{cl}}
 \newcommand{\restr}[2]{#1|_{#2}}
+\newcommand{\Bool}{\{0,1\}}
+\newcommand{\Nat}{\mathbb{N}}
+\newcommand{\res}[1]{\textsf{#1}}
 
-\newcommand{\just}[1]{\hfill{\color{black!55}\small[#1]}}
-\newcommand{\contra}{\hfill{\color{badtext}$\boxtimes$}}
-\newcommand{\case}[1]{\medskip\noindent\textbf{\color{casepurple}#1}\enspace}
+\newcommand{\contra}{\hfill$\boxtimes$}
 
 % ---------------------------------------------------------------
-% Boxes
+% Theorem environments
 % ---------------------------------------------------------------
-\tcbset{
-  colback=white, boxrule=0.6pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
-  fonttitle=\bfseries, coltitle=black, breakable, before skip=10pt, after skip=10pt
-}
-\newtcbtheorem[auto counter]{definition}{Definition}%
-  {colframe=defblue, colbacktitle=defblue, colback=defblue!14}{def}
-\newtcbtheorem[auto counter]{theorem}{Theorem}%
-  {colframe=thmorange, colbacktitle=thmorange, colback=thmorange!16}{thm}
-\newtcolorbox{algobox}[1]{colframe=algogreen, colbacktitle=algogreen, colback=algogreen!14, title={#1}}
-
-\newtcbtheorem[auto counter]{lemma}{Lemma}%
-  {colframe=lemyellow, colbacktitle=lemyellow, colback=lemyellow!18}{lem}
-\newtcbtheorem[auto counter]{construction}{Construction}%
-  {colframe=defblue, colbacktitle=defblue, colback=defblue!14}{con}
-\newtcolorbox{prfbox}{colframe=notegray, colback=notegray!15, before skip=2pt}
-\renewenvironment{proof}[1][Proof]{\begin{prfbox}\par\noindent\textit{#1.}\enspace}{\hfill$\square$\end{prfbox}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{construction}{Construction}
 
 \titleformat{\section}{\Large\bfseries}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
 
-\title{Change of Definition}
+\title{Exact Realizability of Safety Goals}
 \date{}
 
 \begin{document}
 \maketitle
 
+We adopt the agent-based setting of Letier and van Lamsweerde~\cite{LvL02,Let01}, making its
+notation explicit.
+
 % ===============================================================
-\section{Counterexample for the input-enabled definition}
+\section{Preliminaries}
 % ===============================================================
 
-\begin{definition}{Exact realizability, working version}{working}
-$P$ is \emph{exactly realizable} iff there is an automaton $M$ over $I/O$ such that
-$M$ is input-enabled and $\Traces(M) = \Traces(P)$.
+\subsection{States, paths and traces}
+
+\begin{definition}[States and paths]\label{def:paths}
+Let $V$ be a finite set of Boolean variables.
+\begin{itemize}[nosep]
+  \item A \emph{state over $V$} is a valuation $s : V \to \Bool$.
+        $\States(V)$ is the set of all states over $V$.
+        For $W \subseteq V$, $\restr{s}{W} \in \States(W)$ is the restriction of $s$ to $W$.
+  \item A \emph{path over $V$} is a finite or infinite sequence of states over $V$ (not a
+        path in a graph):
+        \[
+          \Path(V) = \Pathfin(V) \cup \Pathinf(V), \quad
+          \Pathfin(V) = \States(V)^*, \quad
+          \Pathinf(V) = \States(V)^\omega .
+        \]
+        $\varepsilon$ is the empty path and $\States(V)^+ = \States(V)^* \setminus \{\varepsilon\}$.
+\end{itemize}
+For a path $\sigma \in \Path(V)$:
+\begin{itemize}[nosep]
+  \item $|\sigma| \in \Nat \cup \{\omega\}$ is its length;
+  \item $\sigma(k) \in \States(V)$ is its state at position $k$, for $0 \le k < |\sigma|$;
+  \item $\sigma[k] = \sigma(0)\,\sigma(1) \cdots \sigma(k)$ is its prefix up to position $k$, for
+        $-1 \le k < |\sigma|$, with $\sigma[-1] = \varepsilon$;
+  \item $u \cdot \sigma$ is the concatenation of a finite path $u$ with $\sigma$.
+\end{itemize}
 \end{definition}
 
-\begin{algobox}{Algorithm (we assume $P$ is safety, so its B\"uchi automaton can be deterministic)}
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Closure automaton.} Build the B\"uchi automaton for $P$, remove its deadlock states and make every remaining state accepting. The result, $A_{\cl}$, recognizes $\cl(L)$.
-  \item \textbf{(Safety.)} $P$ is safety iff the product of $A_{\cl}$ with the B\"uchi automaton for $\neg P$ is empty. A non-empty product yields a word in $\cl(L) \setminus L$.
-  \item \textbf{Input receptiveness.} For every state $S$ and every $o \in \Sigma_O$, check
-  \[
-    \bigl(\exists i \in \Sigma_I.\ \delta(S,(i,o)) \neq \emptyset\bigr)
-    \;\Rightarrow\;
-    \bigl(\forall i' \in \Sigma_I.\ \delta(S,(i',o)) \neq \emptyset\bigr).
-  \]
-  A failing pair $(i,o)$ is a counterexample; if none fails, $L$ is input receptive.
+\begin{definition}[Input/output alphabet]\label{def:alphabet}
+Fix two finite disjoint sets of Boolean variables: $I$ (the \emph{inputs}) and $O$ (the
+\emph{outputs}). Write
+\[
+  \Sigma_I = \States(I), \qquad \Sigma_O = \States(O), \qquad \Sigma = \States(I \cup O).
+\]
+As $I \cap O = \emptyset$, we identify $s \in \Sigma$ with the pair
+$(i,o) = (\restr{s}{I}, \restr{s}{O}) \in \Sigma_I \times \Sigma_O$, so
+$\Path(I \cup O) = \Sigma^* \cup \Sigma^\omega$. Note $\Sigma_I \neq \emptyset$ (if
+$I = \emptyset$, it contains the empty valuation).
+\end{definition}
+
+\begin{definition}[Traces, prefixes and safety]\label{def:traces}
+Let $P$ be an LTL formula whose atomic propositions are variables in $I \cup O$, and let
+$L \subseteq \Sigma^\omega$.
+\begin{itemize}[nosep]
+  \item \emph{Traces} of $P$ (standard LTL semantics):
+        $\Traces(P) = \{ w \in \Sigma^\omega \mid w \models P \}$.
+  \item \emph{Prefixes} of $L$:
+        $\pref(L) = \{ u \in \Sigma^* \mid \exists x \in \Sigma^\omega.\ u \cdot x \in L \}$.
+  \item $L$ is a \emph{safety} language iff
+        \[
+          \forall w \in \Sigma^\omega:\quad
+          \bigl(\forall k \in \Nat.\ w[k] \in \pref(L)\bigr) \implies w \in L .
+        \]
+        i.e.\ every $w \notin L$ has a \emph{bad prefix} $w[k] \notin \pref(L)$.
+        $P$ is a \emph{safety formula} iff $\Traces(P)$ is a safety language.
+\end{itemize}
+\end{definition}
+
+Immediate facts:
+\begin{enumerate}[label=(F\arabic*), nosep]
+  \item\label{F:closed} $\pref(L)$ is prefix-closed: if $u \cdot v \in \pref(L)$ then $u \in \pref(L)$.
+  \item\label{F:empty} $\varepsilon \in \pref(L)$ iff $L \neq \emptyset$.
+  \item\label{F:ext} If $u \in \pref(L)$, then $u \cdot a \in \pref(L)$ for some $a \in \Sigma$.
+  \item\label{F:word} If $w \in L$, then $w[k] \in \pref(L)$ for every $k \ge -1$.
 \end{enumerate}
-\end{algobox}
 
-\paragraph{Counterexample: $P = \Box(i \leftrightarrow o)$.}
-$P$ \emph{is} exactly realizable by the automaton $M$ below: in its only state, both $i$ and $\neg i$ have an output that enables them, and $\Traces(M) = \Traces(P)$ by construction of the B\"uchi automaton.
-\begin{center}
-\begin{tikzpicture}[>=Stealth, node distance=2cm, auto]
-  \node[state, initial, initial text={}, fill=defblue!15, draw=defblue] (q0) {$0$};
-  \path[->] (q0) edge[loop above] node {$(i \land o) \lor (\neg i \land \neg o)$} (q0);
-\end{tikzpicture}
-\end{center}
-But our algorithm would not report it: in state $0$ the input $i$ is accepted together with $o$, while $\neg i$ is not,
+\subsection{Agents, runs and exact realizability}
+
+\begin{definition}[Transition system]\label{def:ts}
+Let $M$ and $C$ be finite disjoint sets of variables (\emph{monitored} and \emph{controlled}),
+and let $V = M \cup C$. A \emph{transition system over $(M, C)$} is a pair
 \[
-  \exists S,\ o \in \Sigma_O:\
-  \bigl(\exists i.\ \delta(S,(i,o)) \neq \emptyset\bigr)
-  \wedge
-  \bigl(\exists i'.\ \delta(S,(i',o)) = \emptyset\bigr).
+  \Delta = \langle \Init, \Next \rangle
 \]
-
-% ===============================================================
-\section{Change of definition}
-% ===============================================================
-
-We adopt the agent-based setting of \emph{Agent-Based Tactics for Goal-Oriented Requirements Elaboration}. Definitions marked \textsc{paper} come from that paper, those marked \textsc{thesis} from the corresponding thesis. For an agent $\ag$, $\Mon(\ag)$ and $\Ctrl(\ag)$ are the variables it monitors and controls, $\State(V)$ is the set of states of the variables in $V$, and $\Path(V)$ the set of sequences of such states. We write $\Voc(\ag) = \Mon(\ag) \cup \Ctrl(\ag)$.
-
-\begin{definition}{Traces and prefixes}{traces}
-$\Traces(M)$ is the set of infinite words labelling a path of $M$ from an initial state, $\Traces(P)$ the set of infinite words satisfying $P$, and $\pref(L)$ the finite words that extend to a word of $L$:
-\begin{align*}
-  \Traces(M) &= \{ (i_0,o_0)(i_1,o_1)\ldots \in (\Sigma_I \times \Sigma_O)^\omega \mid \exists q_0 \in Q_0,\ q_1, \ldots \in Q.\ \forall k.\ (q_k, i_k, o_k, q_{k+1}) \in \delta \},\\
-  \Traces(P) &= \{ w \in (\Sigma_I \times \Sigma_O)^\omega \mid w \models P \},\\
-  \pref(L) &= \{ u \in \Sigma^* \mid \exists x \in \Sigma^\omega.\ u \cdot x \in L \}.
-\end{align*}
-\end{definition}
-
-\begin{definition}{Agent (\textsc{paper})}{agent}
-An agent is characterized by:
+where
 \begin{itemize}[nosep]
-  \item an \emph{interface}, which declares two disjoint sets of state variables: the ones it monitors and the ones it controls;
-  \item a \emph{transition system}, made of an initial condition on its controlled states and a \emph{total} ``next state'' relation that maps each sequence of monitored/controlled states to a next state of the controlled variables;
-  \item a \emph{responsibility relation}, which maps it to the goals it is responsible for.
+  \item $\Init \subseteq \States(C)$ is the \emph{initial condition}: the values the controlled
+        variables may take in the first state of a path;
+  \item $\Next \subseteq \States(V)^+ \times \States(C)$ is the \emph{next-state relation}:
+        $(h, c) \in \Next$ means that, after the non-empty finite path (\emph{history})
+        $h \in \States(V)^+$, the controlled variables may take the values $c \in \States(C)$
+        in the next state;
+  \item $\Next$ is \emph{total}: for every $h \in \States(V)^+$ there is $c \in \States(C)$
+        with $(h, c) \in \Next$.
 \end{itemize}
 \end{definition}
 
-\begin{definition}{Runs (\textsc{thesis})}{runs}
-A run is a sequence of states generated by the transition system of the agent. $\sigma \in \Run(\ag) \subseteq \Path(\Voc(\ag))$ iff
-\begin{itemize}[nosep]
-  \item $\restr{\sigma(0)}{\Ctrl(\ag)} \in \Init_{\ag}$, and
-  \item $\langle \restr{\sigma[i-1]}{\Voc(\ag)},\ \restr{\sigma(i)}{\Ctrl(\ag)} \rangle \in \Next_{\ag}$ for every $1 \leq i < |\sigma|$,
-\end{itemize}
-where $\sigma[i-1]$ is the prefix $\sigma(0)\ldots\sigma(i-1)$. $\Beh(\ag)$ is the set of infinite runs.
+Its states are valuations (Definition~\ref{def:paths}); it has no locations or edges, and
+$\Next$ may depend on the whole history. The finite \emph{labelled} transition systems of
+Section~\ref{sec:decision} are a different notion.
+
+\begin{definition}[Agent]\label{def:agent}
+An \emph{agent} $\ag$ consists of:
+\begin{enumerate}[label=(\roman*), nosep]
+  \item an \emph{interface}: two finite disjoint sets of variables, $\Mon(\ag)$ (the variables
+        $\ag$ \emph{monitors}) and $\Ctrl(\ag)$ (the variables $\ag$ \emph{controls}). Its
+        \emph{vocabulary} is $\Voc(\ag) = \Mon(\ag) \cup \Ctrl(\ag)$;
+  \item a transition system $\Delta_\ag = \langle \Init_\ag, \Next_\ag \rangle$ over
+        $(\Mon(\ag), \Ctrl(\ag))$ (Definition~\ref{def:ts});
+  \item a \emph{responsibility relation} $\Resp(\ag)$: the goals $\ag$ is responsible for.
+        We do not use it here.
+\end{enumerate}
 \end{definition}
 
-\begin{definition}{Exact realizability (\textsc{paper})}{exact}
-A goal $G$ (an LTL formula) is \emph{exactly realizable} by $\ag$ iff there is a transition system $\Delta_{\ag} = \langle \Init_{\ag}, \Next_{\ag} \rangle$ with
-\begin{itemize}[nosep]
-  \item $\Init_{\ag} \subseteq \State(\Ctrl(\ag))$,
-  \item $\Next_{\ag} \subseteq \Path(\Mon(\ag) \cup \Ctrl(\ag)) \times \State(\Ctrl(\ag))$,
-\end{itemize}
-such that $\Beh(\ag) = \Traces(G)$.
-\end{definition}
+\begin{definition}[Runs and behaviour]\label{def:runs}
+Let $\ag$ be an agent. A path $\sigma \in \Path(\Voc(\ag))$ is a \emph{run} of $\ag$
+(i.e.\ $\sigma$ is \emph{generated by} $\Delta_\ag$) iff
+\begin{enumerate}[label=(R\arabic*), nosep]
+  \item\label{R:init} if $|\sigma| \ge 1$, then $\restr{\sigma(0)}{\Ctrl(\ag)} \in \Init_\ag$, and
+  \item\label{R:next} for every $k$ with $1 \le k < |\sigma|$,
+        $\bigl(\sigma[k-1],\ \restr{\sigma(k)}{\Ctrl(\ag)}\bigr) \in \Next_\ag$.
+\end{enumerate}
+$\Run(\ag) \subseteq \Path(\Voc(\ag))$ is the set of runs of $\ag$.\footnotemark
 
-\begin{definition}{Input receptiveness}{receptive}
-Let $L = \Traces(P)$. $L$ is \emph{input receptive} if $L \neq \emptyset$ and
+\medskip
+The \emph{behaviour} of $\ag$ is the set of its infinite runs:
 \[
-  \forall u \in \pref(L),\ \forall o \in \Sigma_O:\quad
-  \bigl(\exists i.\ u \cdot (i,o) \in \pref(L)\bigr) \implies \bigl(\forall i'.\ u \cdot (i',o) \in \pref(L)\bigr).
+  \Beh(\ag) = \Run(\ag) \cap \Pathinf(\Voc(\ag)).
 \]
 \end{definition}
+\footnotetext{In~\cite{LvL02,Let01} the history in~\ref{R:next} is written
+$\restr{\sigma[k-1]}{\Voc(\ag)}$ because paths may range over a larger vocabulary. Here
+$\sigma \in \Path(\Voc(\ag))$, so the restriction is the identity.}
 
-\begin{theorem}{Algorithm}{main}
-Let $P$ be a safety property with $L = \Traces(P) \neq \emptyset$. Then
+So at each position $k$ the controlled part of $\sigma(k)$ is chosen from the strictly
+earlier history $\sigma[k-1]$, while the monitored part is free (chosen by the environment);
+the controlled value at $k$ cannot depend on the monitored value at $k$.
+
+\paragraph{Uniform form.}
+Put $\NextHat_\ag = \Next_\ag \cup \{ (\varepsilon, c) \mid c \in \Init_\ag \}$. Since
+$\sigma[-1] = \varepsilon$, conditions~\ref{R:init} and~\ref{R:next} together say
+\begin{equation}\label{eq:uniform}
+  \sigma \in \Run(\ag) \iff
+  \forall k,\ 0 \le k < |\sigma|:\ \bigl(\sigma[k-1],\ \restr{\sigma(k)}{\Ctrl(\ag)}\bigr) \in \NextHat_\ag .
+\end{equation}
+The condition at position $k$ only involves $\sigma[k]$. Two consequences follow:
+\begin{enumerate}[label=(Run\arabic*), nosep]
+  \item\label{Run:closed} every prefix of a run is a run;
+  \item\label{Run:limit} an infinite path is in $\Beh(\ag)$ iff each of its finite prefixes is a run.
+\end{enumerate}
+
+\begin{definition}[Exact realizability]\label{def:exact}
+Let the interface $\Mon(\ag), \Ctrl(\ag)$ be fixed, and let $G$ be an LTL formula over
+$\Voc(\ag)$. $G$ is \emph{exactly realizable} by $\ag$ iff there is a transition system
+$\Delta_\ag = \langle \Init_\ag, \Next_\ag \rangle$ over $(\Mon(\ag), \Ctrl(\ag))$
+(Definition~\ref{def:ts}) such that the agent with this interface and transition system
+satisfies $\Beh(\ag) = \Traces(G)$.
+\end{definition}
+
+\paragraph{Convention.}
+For a formula $P$ over $I \cup O$, ``$P$ is exactly realizable'' means: $P$ is exactly
+realizable by an agent with $\Mon = I$ and $\Ctrl = O$. Such an agent has $\Voc = I \cup O$,
+$\States(\Voc) = \Sigma$ and $\States(\Ctrl) = \Sigma_O$, and for $s = (i,o) \in \Sigma$ we
+have $\restr{s}{\Ctrl} = o$.
+
+\subsection{Input receptiveness}
+
+\begin{definition}[Input receptiveness]\label{def:receptive}
+Let $L \subseteq \Sigma^\omega$, where $\Sigma = \Sigma_I \times \Sigma_O$. $L$ is
+\emph{input receptive} iff
+\begin{enumerate}[label=(IR\arabic*), nosep]
+  \item\label{IR:nonempty} $L \neq \emptyset$, and
+  \item\label{IR:main} for every finite history $u \in \pref(L)$ and every output $o \in \Sigma_O$,
+  \[
+    \bigl(\exists i \in \Sigma_I.\ u \cdot (i,o) \in \pref(L)\bigr)
+    \implies
+    \bigl(\forall i' \in \Sigma_I.\ u \cdot (i',o) \in \pref(L)\bigr).
+  \]
+\end{enumerate}
+Here $u$ is a history, $o$ the next output and $i, i'$ inputs of that same step: whether
+an output is allowed never depends on the input of the same step.
+\end{definition}
+
+% ===============================================================
+\section{Main result}
+% ===============================================================
+
+\begin{theorem}[Characterization of exact realizability]\label{thm:main}
+Let $P$ be an LTL safety formula over $I \cup O$ with $\Traces(P) \neq \emptyset$. Then
 \[
-  P \text{ is exactly realizable} \iff L \text{ is input receptive.}
+  P \text{ is exactly realizable} \iff \Traces(P) \text{ is input receptive.}
 \]
 \end{theorem}
 
 % ===============================================================
-\section{Proof of the theorem}
+\section{Proof of Theorem~\ref{thm:main}}
 % ===============================================================
 
-\paragraph{Conventions.}
-The agent monitors the inputs and controls the outputs: $\Mon(\Ag) = I$, $\Ctrl(\Ag) = O$, so $\Voc(\Ag) = I \cup O$ and the restriction to $\Voc(\Ag)$ in the definition of runs is the identity. We identify a valuation $v \in \Sigma = \Sigma_I \times \Sigma_O$ with a pair $(i,o)$, where $o = \restr{v}{\Ctrl}$. To treat all steps alike we read the initial condition as the step at the empty history: $(\varepsilon, c) \in \Next_{\Ag}$ iff $c \in \Init_{\Ag}$. A word $\sigma = v_0 v_1 \ldots$ is then a run iff $(v_0 \ldots v_{k-1}, \restr{v_k}{\Ctrl}) \in \Next_{\Ag}$ for every $k \geq 0$.
+Throughout this section $P$ is as in Theorem~\ref{thm:main}, $L = \Traces(P)$, and every
+agent has $\Mon = I$ and $\Ctrl = O$.
 
 \paragraph{Proof idea.}
-In a run, the output $\restr{v_k}{\Ctrl}$ of step $k$ is chosen from the history $v_0 \ldots v_{k-1}$ alone, before the input of step $k$ is known. So after a history $u$ the agent picks an output $c$, and then the environment may send \emph{any} input. For the behaviour to be exactly $L$, every input must therefore be acceptable together with $c$. Input receptiveness says precisely this: if $L$ accepts some input with $c$ after $u$, then it accepts every input with $c$ after $u$.
-\begin{itemize}[nosep]
-  \item ($\Leftarrow$) The agent built from $B$ picks any $c$ that $B$ accepts with some input. By input receptiveness $B$ accepts $c$ with every input, so whatever input follows, the run stays in $L$.
-  \item ($\Rightarrow$) If some input is accepted with $c$, the agent may pick $c$. Its choice does not depend on the input, so $c$ can be followed by any input, and every input is accepted with $c$.
-\end{itemize}
+By~\eqref{eq:uniform} the output at step $k$ is chosen before the input $i_k$ is known,
+so every input must be acceptable with it. ($\Leftarrow$) The agent outputs only values
+accepted with \emph{some} input; by receptiveness they are accepted with \emph{every} input,
+so runs stay in $\pref(L)$ and, by safety, in $L$. ($\Rightarrow$) An output the agent can
+choose after $u$ may be followed by any input.
 
 % ---------------------------------------------------------------
-\subsection{($\Leftarrow$) Input receptive $\Rightarrow$ exactly realizable}
+\subsection{($\Leftarrow$) Input receptive $\Rightarrow$ exactly realizable}\label{sec:left}
 % ---------------------------------------------------------------
 
-Since $\Traces(P) = L$, it suffices to build an agent $\Ag$ with $\Beh(\Ag) = L$.
+Assume $L$ is input receptive. We build an agent $\Ag_L$ with $\Beh(\Ag_L) = L$.
 
-\begin{construction}{The automaton $B$ and the proposed agent}{agentB}
-As $P$ is safety, there is a deterministic B\"uchi automaton $B = \langle Q, \Sigma, \delta, q_0 \rangle$ with $\Traces(B) = L$, where $\delta : Q \times \Sigma \rightharpoonup Q$ is partial and all states are accepting (obtained by removing the states with no infinite run, making the rest accepting, and determinizing). Write
+\begin{construction}[The agent $\Ag_L$]\label{con:agentL}
+For a history $h \in \Sigma^*$, let $\Out_L(h)$ be the outputs that some input extends within
+$\pref(L)$:
 \[
-  \dhat(q,\varepsilon) = q, \quad \dhat(q, u \cdot a) = \delta(\dhat(q,u), a), \quad
-  \Out(q) = \{ \restr{v}{\Ctrl} \mid v \in \Sigma,\ \delta(q,v) \text{ is defined} \}.
+  \Out_L(h) = \{ o \in \Sigma_O \mid \exists i \in \Sigma_I.\ h \cdot (i,o) \in \pref(L) \}.
 \]
-Let $\Ag$ be the agent with $\Init_{\Ag} = \Out(q_0)$ and
+$\Ag_L$ is the agent with $\Mon = I$, $\Ctrl = O$ and
 \begin{align*}
-  \Next_{\Ag} = {}& \{ (\sigma, c) \mid \sigma \in \pref(\Traces(B)),\ c \in \Out(\dhat(q_0,\sigma)) \}\\
-  &\cup\; \{ (\sigma, c) \mid \sigma \notin \pref(\Traces(B)),\ c \in \State(\Ctrl(\Ag)) \}.
+  \Init_{\Ag_L} &= \Out_L(\varepsilon), \\
+  \Next_{\Ag_L} &= \{ (h, o) \in \Sigma^+ \times \Sigma_O \mid h \notin \pref(L) \ \text{ or } \ o \in \Out_L(h) \}.
 \end{align*}
-For $\sigma = \varepsilon \in \pref(L)$ the first set gives $\Out(q_0) = \Init_{\Ag}$, so this agrees with the convention above.
+Since $\varepsilon \in \pref(L)$ by~\ref{F:empty}, the uniform relation is
+\[
+  \NextHat_{\Ag_L} = \{ (h, o) \in \Sigma^* \times \Sigma_O \mid h \notin \pref(L) \ \text{ or } \ o \in \Out_L(h) \}.
+\]
 \end{construction}
 
-\begin{lemma}{Behaviour of $B$}{B}
-(a) $u \in \pref(L)$ iff $\dhat(q_0, u)$ is defined. (b) $\sigma = v_0 v_1 \ldots \in L$ iff $\dhat(q_0, v_0 \ldots v_k)$ is defined for every $k$, that is, iff every prefix of $\sigma$ is in $\pref(L)$.
+The clause $h \notin \pref(L)$ only makes $\Next_{\Ag_L}$ total: by Step~1, runs never
+leave $\pref(L)$.
+
+\begin{lemma}[$\Ag_L$ is an agent]\label{lem:welldef}
+$\Next_{\Ag_L}$ is total, and $\Init_{\Ag_L} \neq \emptyset$.
 \end{lemma}
 \begin{proof}
-(a) If $q = \dhat(q_0,u)$ is defined, it has an infinite run labelled by some $x$, and since all states are accepting $u \cdot x \in L$. Conversely, if $u \cdot x \in L$, the unique run of $B$ on it passes through $\dhat(q_0,u)$. (b) If $\sigma \in L$, every prefix is in $\pref(L)$ and (a) applies. Conversely, determinism makes the states $\dhat(q_0, v_0 \ldots v_k)$ an infinite run on $\sigma$, which is accepting.
+Let $h \in \Sigma^*$. If $h \notin \pref(L)$, every $o \in \Sigma_O$ satisfies
+$(h,o) \in \NextHat_{\Ag_L}$. If $h \in \pref(L)$, then by~\ref{F:ext} there is
+$(i,o) \in \Sigma$ with $h \cdot (i,o) \in \pref(L)$, so $o \in \Out_L(h)$. Taking
+$h \in \Sigma^+$ gives totality; taking $h = \varepsilon \in \pref(L)$ gives
+$\Init_{\Ag_L} \neq \emptyset$.
 \end{proof}
 
-\paragraph{$\Ag$ is well defined.}
-$\Next_{\Ag}$ is total (and in particular $\Init_{\Ag} \neq \emptyset$, since $\varepsilon \in \pref(L)$ because $L \neq \emptyset$): if $\sigma \in \pref(L)$, then $\dhat(q_0,\sigma)$ is defined (Lemma~\ref{lem:B}(a)) and has an infinite run, so $\Out(\dhat(q_0,\sigma)) \neq \emptyset$; otherwise every $c$ is allowed.
+\subsubsection*{Step 1: $\Beh(\Ag_L) \subseteq L$}
+Let $\sigma \in \Beh(\Ag_L)$, write $\sigma(k) = (i_k, o_k)$, and suppose $\sigma \notin L$.
+Since $L$ is safety, some prefix $\sigma[k]$ is not in $\pref(L)$. Let $k \ge 0$ be the least
+such index and put $u = \sigma[k-1]$. Then $u \in \pref(L)$: by minimality if $k \ge 1$, and
+by~\ref{F:empty} if $k = 0$ (so $u = \varepsilon$).
+\begin{enumerate}[label=(\alph*), nosep]
+  \item $\sigma$ is a run, so $(u, o_k) \in \NextHat_{\Ag_L}$ by~\eqref{eq:uniform}. As
+        $u \in \pref(L)$, Construction~\ref{con:agentL} gives $o_k \in \Out_L(u)$, i.e.\
+        $u \cdot (i, o_k) \in \pref(L)$ for some $i \in \Sigma_I$.
+  \item Apply~\ref{IR:main} to $u$, $o = o_k$ and $i' = i_k$: then
+        $u \cdot (i_k, o_k) = \sigma[k] \in \pref(L)$, which contradicts the choice of $k$. \contra
+\end{enumerate}
 
-\subsubsection*{1.\ $\Beh(\Ag) \subseteq L$}
-Let $\sigma = v_0 v_1 \ldots \in \Beh(\Ag)$ and suppose $\sigma \notin L$. By Lemma~\ref{lem:B}(b) some prefix of $\sigma$ is not in $\pref(L)$; let $k \geq 0$ be least with $v_0 \ldots v_k \notin \pref(L)$, and put $u = v_0 \ldots v_{k-1}$ (so $u = \varepsilon$ if $k = 0$). Then $u \in \pref(L)$ by minimality, or because $L \neq \emptyset$ when $u = \varepsilon$.
-\begin{itemize}
-  \item Since $\sigma \in \Beh(\Ag)$, $(u, \restr{v_k}{\Ctrl}) \in \Next_{\Ag}$. As $u \in \pref(L)$, the definition of $\Next_{\Ag}$ gives $\restr{v_k}{\Ctrl} \in \Out(\dhat(q_0,u))$.
-  \item So some $v$ with $\restr{v}{\Ctrl} = \restr{v_k}{\Ctrl}$ has $\delta(\dhat(q_0,u), v)$ defined, that is, $u \cdot v \in \pref(L)$ by Lemma~\ref{lem:B}(a).
-  \item Input receptiveness, with this $u$ and $o = \restr{v_k}{\Ctrl}$, gives $u \cdot v' \in \pref(L)$ for \emph{every} $v'$ with $\restr{v'}{\Ctrl} = o$. In particular $u \cdot v_k \in \pref(L)$. \contra
-\end{itemize}
-
-\subsubsection*{2.\ $L \subseteq \Beh(\Ag)$}
-Let $\sigma = v_0 v_1 \ldots \in L$ and $k \geq 0$, and put $u = v_0 \ldots v_{k-1}$. By Lemma~\ref{lem:B}(b), $\dhat(q_0, u)$ and $\dhat(q_0, u \cdot v_k)$ are both defined, so $\delta(\dhat(q_0,u), v_k)$ is defined and $\restr{v_k}{\Ctrl} \in \Out(\dhat(q_0,u))$. As $u \in \pref(L)$, the definition of $\Next_{\Ag}$ gives $(u, \restr{v_k}{\Ctrl}) \in \Next_{\Ag}$. This holds for every $k$, so $\sigma \in \Beh(\Ag)$.
+\subsubsection*{Step 2: $L \subseteq \Beh(\Ag_L)$}
+Let $\sigma \in L$ with $\sigma(k) = (i_k, o_k)$, and let $k \ge 0$. Put $u = \sigma[k-1]$.
+By~\ref{F:word}, $u \in \pref(L)$ and $u \cdot (i_k, o_k) = \sigma[k] \in \pref(L)$, so
+$o_k \in \Out_L(u)$ and $(u, o_k) \in \NextHat_{\Ag_L}$. This holds for every $k$, so $\sigma$
+is a run by~\eqref{eq:uniform}. It is infinite, so $\sigma \in \Beh(\Ag_L)$.
 
 \medskip
-Hence $\Beh(\Ag) = L$, and $P$ is exactly realizable.
+Hence $\Beh(\Ag_L) = L = \Traces(P)$ and $P$ is exactly realizable (safety is used only in
+Step~1).
 
 % ---------------------------------------------------------------
 \subsection{($\Rightarrow$) Exactly realizable $\Rightarrow$ input receptive}
 % ---------------------------------------------------------------
 
-There is an agent $\Ag$ with $\Beh(\Ag) = L$. First, finite runs always extend.
+Assume there is an agent $\Ag$ with $\Mon = I$, $\Ctrl = O$, $\Next_\Ag$ total and
+$\Beh(\Ag) = L$.
 
-\begin{lemma}{Extension}{ext}
-Since $\Next_{\Ag}$ is total, every finite run of $\Ag$ is a prefix of some $\sigma' \in \Beh(\Ag)$.
+\begin{lemma}[Extension]\label{lem:ext}
+Every non-empty finite run of $\Ag$ is a prefix of some $\sigma \in \Beh(\Ag)$.
 \end{lemma}
 \begin{proof}
-Given a finite run $\rho = v_0 \ldots v_k$, pick any $m \in \State(\Mon(\Ag))$ and, by totality, some $c$ with $(\rho,c) \in \Next_{\Ag}$. Then $\rho \cdot (m,c)$ is again a finite run. Iterating gives an infinite sequence all of whose prefixes are runs, so it is in $\Beh(\Ag)$.
+Let $\rho_0 = \rho \in \Run(\Ag) \cap \Sigma^+$. Given a non-empty finite run $\rho_n$, totality
+of $\Next_\Ag$ gives $o_n \in \Sigma_O$ with $(\rho_n, o_n) \in \Next_\Ag$. Pick any
+$i_n \in \Sigma_I$ and put $\rho_{n+1} = \rho_n \cdot (i_n, o_n)$. Condition~\ref{R:next} holds at
+the new position by the choice of $o_n$, and the conditions at earlier positions are those
+of $\rho_n$, so $\rho_{n+1}$ is a run. Let
+$\sigma = \rho \cdot (i_0,o_0)(i_1,o_1)\cdots \in \Sigma^\omega$. Every finite prefix of
+$\sigma$ is a prefix of some $\rho_n$, hence a run by~\ref{Run:closed}. So
+$\sigma \in \Beh(\Ag)$ by~\ref{Run:limit}.
 \end{proof}
 
-Suppose $L$ is not input receptive. As $L \neq \emptyset$, the second condition fails: there are $u = v_0 \ldots v_{i} \in \pref(L)$ (with $u = \varepsilon$ if $i = -1$) and $v, v'$ with $\restr{v}{\Ctrl} = \restr{v'}{\Ctrl}$ such that $u \cdot v \in \pref(L)$ and $u \cdot v' \notin \pref(L)$. Since $\Beh(\Ag) = L$, the same holds for $\pref(\Beh(\Ag))$.
+\paragraph{$L$ is input receptive.}
+\ref{IR:nonempty} holds by hypothesis. For~\ref{IR:main}, let $u \in \pref(L)$, $o \in \Sigma_O$
+and $i \in \Sigma_I$ with $u \cdot (i,o) \in \pref(L)$, and let $i' \in \Sigma_I$. We show
+$u \cdot (i',o) \in \pref(L)$.
+\begin{enumerate}[label=(\alph*), nosep]
+  \item Since $\pref(L) = \pref(\Beh(\Ag))$, $u \cdot (i,o)$ is a prefix of an infinite run, so
+        it is a run by~\ref{Run:closed}. By~\eqref{eq:uniform}:
+        $(u[k-1], \restr{u(k)}{O}) \in \NextHat_\Ag$ for every $0 \le k < |u|$, and
+        $(u, o) \in \NextHat_\Ag$.
+  \item Let $\rho' = u \cdot (i',o)$. For $k < |u|$ we have $\rho'[k-1] = u[k-1]$ and
+        $\rho'(k) = u(k)$, so the condition at position $k$ is the one in~(a). At position
+        $|u|$ the condition is $(u, o) \in \NextHat_\Ag$, also from~(a). So $\rho'$ is a
+        non-empty finite run by~\eqref{eq:uniform}.
+  \item By Lemma~\ref{lem:ext}, $\rho'$ is a prefix of some $\sigma' \in \Beh(\Ag) = L$, so
+        $u \cdot (i',o) = \rho' \in \pref(L)$.
+\end{enumerate}
+This proves Theorem~\ref{thm:main} (this direction does not use safety). \hfill$\square$
 
-As $u \cdot v$ is a prefix of an infinite run, it is a finite run of $\Ag$, so $(v_0 \ldots v_{j-1}, \restr{v_j}{\Ctrl}) \in \Next_{\Ag}$ for $0 \leq j \leq i$, and $(u, \restr{v}{\Ctrl}) \in \Next_{\Ag}$. The word $u \cdot v'$ satisfies the same conditions: the ones for $j \leq i$ only involve $u$, and the last one is $(u, \restr{v'}{\Ctrl}) = (u, \restr{v}{\Ctrl}) \in \Next_{\Ag}$. So $u \cdot v'$ is a finite run, and by Lemma~\ref{lem:ext} it is a prefix of some $\sigma' \in \Beh(\Ag)$. Hence $u \cdot v' \in \pref(\Beh(\Ag)) = \pref(L)$. \contra
+% ===============================================================
+\section{Decision procedure}\label{sec:decision}
+% ===============================================================
+
+By Theorem~\ref{thm:main} it suffices to check input receptiveness, a property of $\pref(L)$,
+which we represent by a finite deterministic labelled transition system.
+
+\begin{definition}[Deterministic labelled transition system]\label{def:lts}
+A \emph{deterministic labelled transition system} (LTS) is a tuple
+$T = \langle Q, \Sigma, \delta, q_0 \rangle$, where
+\begin{itemize}[nosep]
+  \item $Q$ is a finite set of \emph{locations};
+  \item $\Sigma$ is the set of \emph{labels} (here $\Sigma = \States(I \cup O)$);
+  \item $\delta : Q \times \Sigma \rightharpoonup Q$ is a \emph{partial} transition function;
+  \item $q_0 \in Q$ is the initial location.
+\end{itemize}
+The extension $\dhat : Q \times \Sigma^* \rightharpoonup Q$ is given by $\dhat(q, \varepsilon) = q$,
+and $\dhat(q, u \cdot a) = \delta(\dhat(q,u), a)$ when both sides are defined
+($\dhat(q, u \cdot a)$ is undefined otherwise).
+An \emph{execution} of $T$ is an infinite sequence of locations $q_0 q_1 q_2 \ldots$ together
+with labels $a_0 a_1 \ldots$ such that $q_{k+1} = \delta(q_k, a_k)$ for all $k$. Its \emph{trace}
+is $a_0 a_1 \ldots \in \Sigma^\omega$, and $\Traces(T)$ is the set of traces of executions of $T$.
+Since $T$ is deterministic, $w \in \Traces(T)$ iff $\dhat(q_0, w[k])$ is defined for every $k$.
+A location $q$ is \emph{reachable} if $q = \dhat(q_0,u)$ for some $u \in \Sigma^*$, and $T$ is
+\emph{live} if every reachable location has at least one outgoing transition.
+\end{definition}
+
+As an $\omega$-automaton, $T$ is a deterministic B\"uchi automaton with all locations
+accepting, and $\Traces(T)$ is its language.
+
+\begin{proposition}[Deterministic LTS for a safety formula]\label{prop:dlts}
+Let $P$ be an LTL safety formula over $I \cup O$ with $L = \Traces(P) \neq \emptyset$. One can
+compute a deterministic LTS $T_P = \langle Q, \Sigma, \delta, q_0 \rangle$ such that
+\begin{enumerate}[label=(\alph*), nosep]
+  \item\label{dlts:pref} for every $u \in \Sigma^*$: $\dhat(q_0, u)$ is defined iff $u \in \pref(L)$;
+  \item\label{dlts:traces} $\Traces(T_P) = L$;
+  \item\label{dlts:live} $T_P$ is live, and every location of $T_P$ is reachable.
+\end{enumerate}
+\end{proposition}
+
+This is standard: a reduced B\"uchi automaton specifies a safety property iff its
+\emph{closure} (all states accepting) accepts the same language~\cite[Thm.~1]{AS87}, and such
+automata are determinized by the subset construction~\cite[Thm.~3.1 and its
+proof]{KV01}.\footnote{In~\cite{KV01}, $\pref(\cdot)$ denotes the \emph{bad} prefixes; here
+$\pref(L)$ is the good ones.} We include a self-contained proof.
+
+\begin{proof}
+\emph{Construction.} Let $A = \langle S, \Sigma, \Delta, S_0, F \rangle$ be a nondeterministic
+B\"uchi automaton with $L(A) = L$, for instance obtained by the translation of~\cite{VW94}. For
+$s \in S$, $A_s$ is $A$ with initial state $s$. Keep the useful states
+$S' = \{ s \in S \mid L(A_s) \neq \emptyset \}$ and let $\langle Q, \Sigma, \delta, q_0 \rangle$
+be the subset construction restricted to $S'$:
+\[
+  q_0 = S_0 \cap S', \qquad
+  \delta(X, a) =
+  \begin{cases}
+    X' & \text{if } X' = \{ s' \in S' \mid \exists s \in X.\ (s, a, s') \in \Delta \} \neq \emptyset,\\
+    \text{undefined} & \text{otherwise,}
+  \end{cases}
+\]
+and $Q$ is the set of subsets reachable from $q_0$; $q_0 \neq \emptyset$ since
+$L(A) \neq \emptyset$. (Dropping acceptance amounts to the closure of~\cite{AS87}.)
+
+\emph{(a).} For $u \in \Sigma^*$, let $R(u)$ be the set of $s \in S'$ reached from some
+$s_0 \in q_0$ by a finite run of $A$ on $u$ through states of $S'$ only. By induction on $u$,
+$\dhat(q_0, u)$ is defined iff $R(u) \neq \emptyset$, and then $\dhat(q_0,u) = R(u)$. If
+$s \in R(u)$, pick $x \in L(A_s)$; then $u \cdot x \in L(A) = L$, so $u \in \pref(L)$.
+Conversely, if $u \cdot x \in L$, take an accepting run $s_0 s_1 \ldots$ of $A$ on $u \cdot x$.
+Each suffix of it is an accepting run, so every $s_j \in S'$, and $s_{|u|} \in R(u)$.
+
+\emph{(b).} By determinism, $w \in \Traces(T_P)$ iff $\dhat(q_0, w[k])$ is defined for all $k$,
+iff $w[k] \in \pref(L)$ for all $k$ (by~(a)), iff $w \in L$ (by~\ref{F:word} and safety).
+
+\emph{(c).} Every location is reachable by definition of $Q$. If $q = \dhat(q_0, u)$, then
+$u \in \pref(L)$ by~(a). By~\ref{F:ext}, $u \cdot a \in \pref(L)$ for some $a$, so
+$\delta(q, a)$ is defined by~(a).
+\end{proof}
+
+\paragraph{The agent of an LTS.}
+For a location $q$ of $T_P$, let
+\[
+  \Out(q) = \{ o \in \Sigma_O \mid \exists i \in \Sigma_I.\ \delta(q,(i,o)) \text{ is defined} \}.
+\]
+The agent $\Ag_{T_P}$ has $\Mon = I$, $\Ctrl = O$, $\Init = \Out(q_0)$, and
+\[
+  \Next = \{ (h, o) \in \Sigma^+ \times \Sigma_O \mid \dhat(q_0,h) \text{ is undefined, or } o \in \Out(\dhat(q_0,h)) \}.
+\]
+It tracks the location $q = \dhat(q_0, h)$ and outputs any $o \in \Out(q)$.
+
+\begin{algorithm}[H]
+\caption{\textsc{ExactReal}$(I, O, P)$}\label{alg:exactreal}
+\begin{algorithmic}[1]
+\Require finite disjoint sets $I, O$ of Boolean variables; an LTL formula $P$ over $I \cup O$
+         that is a safety formula (precondition, not checked).
+\Ensure exactly one of the following (with $L = \Traces(P)$):
+  \Statex \quad $\bullet$\ $\res{Empty}$, meaning $L = \emptyset$;
+  \Statex \quad $\bullet$\ $(\res{NotRealizable},\ (u, o, i, i'))$ with $u \in \Sigma^*$, $o \in \Sigma_O$, $i, i' \in \Sigma_I$:
+  \Statex \qquad a violation of~\ref{IR:main}, i.e.\ $u \cdot (i,o) \in \pref(L)$ and $u \cdot (i',o) \notin \pref(L)$;
+  \Statex \quad $\bullet$\ $(\res{Realizable},\ T)$ with $T$ a deterministic LTS:
+  \Statex \qquad its agent $\Ag_T$ exactly realizes $P$, i.e.\ $\Beh(\Ag_T) = L$.
+\Statex
+\State $A = \langle S, \Sigma, \Delta, S_0, F \rangle \gets$ B\"uchi automaton with $L(A) = \Traces(P)$ \Comment{e.g.\ \cite{VW94}}
+\State $S' \gets \{ s \in S \mid L(A_s) \neq \emptyset \}$ \Comment{states that reach an accepting cycle}
+\If{$S_0 \cap S' = \emptyset$}
+  \State \Return $\res{Empty}$
+\EndIf
+\State $T = \langle Q, \Sigma, \delta, q_0 \rangle \gets$ subset construction of Proposition~\ref{prop:dlts}, explored breadth-first from $q_0$;
+\Statex \hspace{\algorithmicindent} for each $q \in Q$ record an access word $u_q \in \Sigma^*$ with $\dhat(q_0, u_q) = q$
+\ForAll{$q \in Q$}
+  \ForAll{$o \in \Sigma_O$}
+    \State $E \gets \{ i \in \Sigma_I \mid \delta(q, (i,o)) \text{ is defined} \}$ \Comment{inputs accepted with $o$ at $q$}
+    \If{$E \neq \emptyset$ \textbf{and} $E \neq \Sigma_I$}
+      \State pick $i \in E$ and $i' \in \Sigma_I \setminus E$
+      \State \Return $(\res{NotRealizable},\ (u_q, o, i, i'))$
+    \EndIf
+  \EndFor
+\EndFor
+\State \Return $(\res{Realizable},\ T)$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{proposition}[Correctness of \textsc{ExactReal}]\label{prop:correct}
+Let $P$ be an LTL safety formula over $I \cup O$ and $L = \Traces(P)$. Then
+\textup{\textsc{ExactReal}}$(I, O, P)$ terminates and:
+\begin{enumerate}[label=(\arabic*), nosep]
+  \item it returns $\res{Empty}$ iff $L = \emptyset$;
+  \item if $L \neq \emptyset$, it returns $(\res{NotRealizable}, (u, o, i, i'))$ iff $L$ is not
+        input receptive. In that case $u \in \pref(L)$, $u \cdot (i,o) \in \pref(L)$ and
+        $u \cdot (i',o) \notin \pref(L)$;
+  \item if $L \neq \emptyset$, it returns $(\res{Realizable}, T)$ iff $L$ is input receptive. In
+        that case $\Beh(\Ag_T) = L$.
+\end{enumerate}
+By Theorem~\ref{thm:main}, when $L \neq \emptyset$ the returned verdict decides whether $P$ is
+exactly realizable, and in the positive case $\Ag_T$ is an agent that exactly realizes $P$.
+\end{proposition}
+\begin{proof}
+Termination is clear: $Q$, $\Sigma_I$ and $\Sigma_O$ are finite.
+
+(1) $S_0 \cap S' \neq \emptyset$ iff some initial state $s$ has $L(A_s) \neq \emptyset$, iff
+$L(A) = L \neq \emptyset$.
+
+(2), (3) Let $L \neq \emptyset$, so $T = T_P$ is built as in Proposition~\ref{prop:dlts}.
+\emph{Key fact:} if $q = \dhat(q_0, u)$, then for all $(i,o) \in \Sigma$,
+\[
+  \delta(q, (i,o)) \text{ is defined}
+  \iff \dhat(q_0, u \cdot (i,o)) \text{ is defined}
+  \iff u \cdot (i,o) \in \pref(L)
+\]
+by Proposition~\ref{prop:dlts}\ref{dlts:pref}. So the set $E$ computed for $(q, o)$ is
+$\{ i \in \Sigma_I \mid u \cdot (i,o) \in \pref(L) \}$ for \emph{every} $u$ with
+$\dhat(q_0,u) = q$, and, again by~\ref{dlts:pref}, the $u \in \pref(L)$ are exactly the words
+leading to some $q \in Q$. Hence~\ref{IR:main} holds iff $E \in \{\emptyset, \Sigma_I\}$ for all
+$q \in Q$, $o \in \Sigma_O$, which is what the loop checks; \ref{IR:nonempty} holds as
+$L \neq \emptyset$. On return at $(q,o)$: $u_q \in \pref(L)$, $u_q \cdot (i,o) \in \pref(L)$
+($i \in E$) and $u_q \cdot (i',o) \notin \pref(L)$ ($i' \notin E$).
+
+For the agent: by Proposition~\ref{prop:dlts}\ref{dlts:pref}, $\dhat(q_0, h)$ is undefined iff
+$h \notin \pref(L)$, and if it is defined, the key fact gives $\Out(\dhat(q_0,h)) = \Out_L(h)$.
+So $\Ag_T$ has the same $\Init$ and $\Next$ as the agent $\Ag_L$ of
+Construction~\ref{con:agentL}. When $L$ is input receptive, $\Beh(\Ag_L) = L$ by Section~\ref{sec:left}.
+\end{proof}
+
+\paragraph{Complexity.}
+The B\"uchi automaton has $|S| = 2^{O(|P|)}$ states~\cite{VW94}, the subset construction gives
+$|Q| \le 2^{|S|}$, and the loop does $|Q| \cdot |\Sigma|$ look-ups of $\delta$. The procedure is
+therefore doubly exponential in $|P|$ in the worst case.
+
+% ===============================================================
+\begin{thebibliography}{LvL02}
+\bibitem[AS87]{AS87}
+B.~Alpern and F.~B. Schneider.
+\newblock Recognizing safety and liveness.
+\newblock \emph{Distributed Computing}, 2(3):117--126, 1987.
+
+\bibitem[KV01]{KV01}
+O.~Kupferman and M.~Y. Vardi.
+\newblock Model checking of safety properties.
+\newblock \emph{Formal Methods in System Design}, 19(3):291--314, 2001.
+
+\bibitem[Let01]{Let01}
+E.~Letier.
+\newblock \emph{Reasoning about Agents in Goal-Oriented Requirements Engineering}.
+\newblock PhD thesis, Universit\'e catholique de Louvain, 2001.
+
+\bibitem[LvL02]{LvL02}
+E.~Letier and A.~van Lamsweerde.
+\newblock Agent-based tactics for goal-oriented requirements elaboration.
+\newblock In \emph{Proc.\ 24th International Conference on Software Engineering (ICSE)}, 2002.
+
+\bibitem[VW94]{VW94}
+M.~Y. Vardi and P.~Wolper.
+\newblock Reasoning about infinite computations.
+\newblock \emph{Information and Computation}, 115(1):1--37, 1994.
+\end{thebibliography}
 
 \end{document}

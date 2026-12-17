@@ -1,21 +1,66 @@
 \relax 
-\@writefile{toc}{\contentsline {section}{\numberline {1}Counterexample for the input-enabled definition}{1}{}\protected@file@percent }
-\newlabel{def:working}{{1}{1}{Exact realizability, working version}{tcb@cnt@definition.1}{}}
-\@writefile{toc}{\contentsline {paragraph}{Counterexample: $P = \Box (i \leftrightarrow o)$.}{1}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {2}Change of definition}{1}{}\protected@file@percent }
-\newlabel{def:traces}{{2}{2}{Traces and prefixes}{tcb@cnt@definition.2}{}}
-\newlabel{def:agent}{{3}{2}{Agent (\textsc  {paper})}{tcb@cnt@definition.3}{}}
-\newlabel{def:runs}{{4}{2}{Runs (\textsc  {thesis})}{tcb@cnt@definition.4}{}}
-\newlabel{def:exact}{{5}{2}{Exact realizability (\textsc  {paper})}{tcb@cnt@definition.5}{}}
-\newlabel{def:receptive}{{6}{2}{Input receptiveness}{tcb@cnt@definition.6}{}}
-\newlabel{thm:main}{{1}{2}{Algorithm}{tcb@cnt@theorem.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {3}Proof of the theorem}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Conventions.}{3}{}\protected@file@percent }
+\citation{LvL02}
+\citation{Let01}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Preliminaries}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}States, paths and traces}{1}{}\protected@file@percent }
+\newlabel{def:paths}{{1}{1}{States, paths and traces}{}{}}
+\newlabel{def:alphabet}{{2}{1}{States, paths and traces}{}{}}
+\newlabel{def:traces}{{3}{1}{States, paths and traces}{}{}}
+\newlabel{F:closed}{{{{(F1)}}}{1}{States, paths and traces}{}{}}
+\newlabel{F:empty}{{{{(F2)}}}{1}{States, paths and traces}{}{}}
+\newlabel{F:ext}{{{{(F3)}}}{1}{States, paths and traces}{}{}}
+\newlabel{F:word}{{{{(F4)}}}{1}{States, paths and traces}{}{}}
+\citation{LvL02}
+\citation{Let01}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.2}Agents, runs and exact realizability}{2}{}\protected@file@percent }
+\newlabel{def:ts}{{4}{2}{Agents, runs and exact realizability}{}{}}
+\newlabel{def:agent}{{5}{2}{Agents, runs and exact realizability}{}{}}
+\newlabel{def:runs}{{6}{2}{Agents, runs and exact realizability}{}{}}
+\newlabel{R:init}{{{{(R1)}}}{2}{Agents, runs and exact realizability}{}{}}
+\newlabel{R:next}{{{{(R2)}}}{2}{Agents, runs and exact realizability}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Uniform form.}{2}{}\protected@file@percent }
+\newlabel{eq:uniform}{{1}{2}{Uniform form.}{}{}}
+\newlabel{Run:closed}{{{{(Run1)}}}{2}{Uniform form.}{}{}}
+\newlabel{Run:limit}{{{{(Run2)}}}{2}{Uniform form.}{}{}}
+\newlabel{def:exact}{{7}{2}{Uniform form.}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Convention.}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.3}Input receptiveness}{3}{}\protected@file@percent }
+\newlabel{def:receptive}{{8}{3}{Input receptiveness}{}{}}
+\newlabel{IR:nonempty}{{{{(IR1)}}}{3}{Input receptiveness}{}{}}
+\newlabel{IR:main}{{{{(IR2)}}}{3}{Input receptiveness}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Main result}{3}{}\protected@file@percent }
+\newlabel{thm:main}{{1}{3}{Main result}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Proof of Theorem~\ref {thm:main}}{3}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Proof idea.}{3}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}($\Leftarrow $) Input receptive $\Rightarrow $ exactly realizable}{3}{}\protected@file@percent }
-\newlabel{con:agentB}{{1}{3}{The automaton $B$ and the proposed agent}{tcb@cnt@construction.1}{}}
-\newlabel{lem:B}{{1}{3}{Behaviour of $B$}{tcb@cnt@lemma.1}{}}
-\@writefile{toc}{\contentsline {paragraph}{$\mathit  {Ag}$ is well defined.}{4}{}\protected@file@percent }
+\newlabel{sec:left}{{3.1}{3}{($\Leftarrow $) Input receptive $\Rightarrow $ exactly realizable}{}{}}
+\newlabel{con:agentL}{{1}{3}{($\Leftarrow $) Input receptive $\Rightarrow $ exactly realizable}{}{}}
+\newlabel{lem:welldef}{{1}{4}{($\Leftarrow $) Input receptive $\Rightarrow $ exactly realizable}{}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2}($\Rightarrow $) Exactly realizable $\Rightarrow $ input receptive}{4}{}\protected@file@percent }
-\newlabel{lem:ext}{{2}{4}{Extension}{tcb@cnt@lemma.2}{}}
-\gdef \@abspage@last{4}
+\newlabel{lem:ext}{{2}{4}{($\Rightarrow $) Exactly realizable $\Rightarrow $ input receptive}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{$L$ is input receptive.}{4}{}\protected@file@percent }
+\citation{AS87}
+\citation{KV01}
+\citation{KV01}
+\citation{VW94}
+\citation{AS87}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Decision procedure}{5}{}\protected@file@percent }
+\newlabel{sec:decision}{{4}{5}{Decision procedure}{}{}}
+\newlabel{def:lts}{{9}{5}{Decision procedure}{}{}}
+\newlabel{prop:dlts}{{1}{5}{Decision procedure}{}{}}
+\newlabel{dlts:pref}{{{{(a)}}}{5}{Decision procedure}{}{}}
+\newlabel{dlts:traces}{{{{(b)}}}{5}{Decision procedure}{}{}}
+\newlabel{dlts:live}{{{{(c)}}}{5}{Decision procedure}{}{}}
+\citation{VW94}
+\@writefile{toc}{\contentsline {paragraph}{The agent of an LTS.}{6}{}\protected@file@percent }
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces \textsc  {ExactReal}$(I, O, P)$}}{6}{}\protected@file@percent }
+\newlabel{alg:exactreal}{{1}{6}{The agent of an LTS.}{}{}}
+\newlabel{prop:correct}{{2}{6}{The agent of an LTS.}{}{}}
+\citation{VW94}
+\bibcite{AS87}{AS87}
+\bibcite{KV01}{KV01}
+\bibcite{Let01}{Let01}
+\bibcite{LvL02}{LvL02}
+\bibcite{VW94}{VW94}
+\@writefile{toc}{\contentsline {paragraph}{Complexity.}{7}{}\protected@file@percent }
+\gdef \@abspage@last{7}
