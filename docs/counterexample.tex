@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[inline]{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{automata, positioning, arrows.meta}
+
+% ---------------------------------------------------------------
+% Colors
+% ---------------------------------------------------------------
+\definecolor{defblue}{HTML}{A9C8EE}
+\definecolor{thmorange}{HTML}{A9C8EE}
+\definecolor{algogreen}{HTML}{A9C8EE}
+\definecolor{notegray}{HTML}{A9C8EE}
+\definecolor{lemyellow}{HTML}{A9C8EE}
+\definecolor{badred}{HTML}{A9C8EE}
+\definecolor{casepurple}{HTML}{3F6FB5}   % darker, used for text
+\definecolor{badtext}{HTML}{3F6FB5}      % darker, used for text
+
+% ---------------------------------------------------------------
+% Macros
+% ---------------------------------------------------------------
+\newcommand{\Traces}{\mathit{Traces}}
+\newcommand{\pref}{\mathit{pref}}
+\newcommand{\Mon}{\mathit{Mon}}
+\newcommand{\Ctrl}{\mathit{Ctrl}}
+\newcommand{\State}{\mathit{State}}
+\newcommand{\Path}{\mathit{Path}}
+\newcommand{\Voc}{\mathit{Voc}}
+\newcommand{\Init}{\mathit{Init}}
+\newcommand{\Next}{\mathit{Next}}
+\newcommand{\Out}{\mathit{Out}}
+\newcommand{\Run}{\mathit{Run}}
+\newcommand{\RUN}{\mathit{RUN}}
+\newcommand{\Beh}{\mathit{Behaviour}}
+\newcommand{\Ag}{\mathit{Ag}}
+\newcommand{\ag}{\mathit{ag}}
+\newcommand{\dhat}{\hat{\delta}}
+\newcommand{\cl}{\mathit{cl}}
+\newcommand{\restr}[2]{#1|_{#2}}
+
+\newcommand{\just}[1]{\hfill{\color{black!55}\small[#1]}}
+\newcommand{\contra}{\hfill{\color{badtext}$\boxtimes$}}
+\newcommand{\case}[1]{\medskip\noindent\textbf{\color{casepurple}#1}\enspace}
+
+% ---------------------------------------------------------------
+% Boxes
+% ---------------------------------------------------------------
+\tcbset{
+  colback=white, boxrule=0.6pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries, coltitle=black, breakable, before skip=10pt, after skip=10pt
+}
+\newtcbtheorem[auto counter]{definition}{Definition}%
+  {colframe=defblue, colbacktitle=defblue, colback=defblue!14}{def}
+\newtcbtheorem[auto counter]{theorem}{Theorem}%
+  {colframe=thmorange, colbacktitle=thmorange, colback=thmorange!16}{thm}
+\newtcolorbox{algobox}[1]{colframe=algogreen, colbacktitle=algogreen, colback=algogreen!14, title={#1}}
+
+\newtcbtheorem[auto counter]{lemma}{Lemma}%
+  {colframe=lemyellow, colbacktitle=lemyellow, colback=lemyellow!18}{lem}
+\newtcbtheorem[auto counter]{construction}{Construction}%
+  {colframe=defblue, colbacktitle=defblue, colback=defblue!14}{con}
+\newtcolorbox{prfbox}{colframe=notegray, colback=notegray!15, before skip=2pt}
+\renewenvironment{proof}[1][Proof]{\begin{prfbox}\par\noindent\textit{#1.}\enspace}{\hfill$\square$\end{prfbox}}
+
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+
+\title{Counterexample for the input-enabled definition}
+\date{}
+
+\begin{document}
+\maketitle
+
+This note was split off from \texttt{demo.tex}. It records why the first, input-enabled
+definition of exact realizability was abandoned in favour of the agent-based one.
+
+\begin{definition}{Exact realizability, working version}{working}
+$P$ is \emph{exactly realizable} iff there is an automaton $M$ over $I/O$ such that
+$M$ is input-enabled and $\Traces(M) = \Traces(P)$.
+\end{definition}
+
+\begin{algobox}{Algorithm (we assume $P$ is safety, so its B\"uchi automaton can be deterministic)}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Closure automaton.} Build the B\"uchi automaton for $P$, remove its deadlock states and make every remaining state accepting. The result, $A_{\cl}$, recognizes $\cl(L)$.
+  \item \textbf{(Safety.)} $P$ is safety iff the product of $A_{\cl}$ with the B\"uchi automaton for $\neg P$ is empty. A non-empty product yields a word in $\cl(L) \setminus L$.
+  \item \textbf{Input receptiveness.} For every state $S$ and every $o \in \Sigma_O$, check
+  \[
+    \bigl(\exists i \in \Sigma_I.\ \delta(S,(i,o)) \neq \emptyset\bigr)
+    \;\Rightarrow\;
+    \bigl(\forall i' \in \Sigma_I.\ \delta(S,(i',o)) \neq \emptyset\bigr).
+  \]
+  A failing pair $(i,o)$ is a counterexample; if none fails, $L$ is input receptive.
+\end{enumerate}
+\end{algobox}
+
+\paragraph{Counterexample: $P = \Box(i \leftrightarrow o)$.}
+$P$ \emph{is} exactly realizable by the automaton $M$ below: in its only state, both $i$ and $\neg i$ have an output that enables them, and $\Traces(M) = \Traces(P)$ by construction of the B\"uchi automaton.
+\begin{center}
+\begin{tikzpicture}[>=Stealth, node distance=2cm, auto]
+  \node[state, initial, initial text={}, fill=defblue!15, draw=defblue] (q0) {$0$};
+  \path[->] (q0) edge[loop above] node {$(i \land o) \lor (\neg i \land \neg o)$} (q0);
+\end{tikzpicture}
+\end{center}
+But our algorithm would not report it: in state $0$ the input $i$ is accepted together with $o$, while $\neg i$ is not,
+\[
+  \exists S,\ o \in \Sigma_O:\
+  \bigl(\exists i.\ \delta(S,(i,o)) \neq \emptyset\bigr)
+  \wedge
+  \bigl(\exists i'.\ \delta(S,(i',o)) = \emptyset\bigr).
+\]
+
+\end{document}

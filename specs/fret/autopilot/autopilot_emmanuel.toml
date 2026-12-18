@@ -1,0 +1,115 @@
+# Autopilot (FSMAutopilot), hand translation of the Spectra spec
+# Plain version: a single ap_state / sen_state, no constrained copies.
+#
+# Enums encoded one-hot:
+#   ap_state  -> ap_transition, ap_nominal, ap_standby, ap_maneuver
+#   sen_state -> sen_nominal, sen_transition, sen_fault
+#
+# env: standby, apfail, supported, limits, good
+# sys: pullup, mode, request, ap_*, sen_*
+
+# R01: Exceeding sensor limits shall latch an autopilot pullup when the pilot
+# is not in control (not standby) and the system is supported without failures.
+[[entry]]
+id = "R01"
+kind = "requirement"
+ltl = "G ((limits && !standby && supported && !apfail) -> X(pullup))"
+cstr = ["pullup"]
+
+# R02: TRANSITION -> STANDBY when the pilot is in control (standby).
+[[entry]]
+id = "R02"
+kind = "requirement"
+ltl = "G ((ap_transition && standby) -> X(ap_standby))"
+cstr = ["ap_transition", "ap_nominal", "ap_standby", "ap_maneuver"]
+
+# R03: TRANSITION -> NOMINAL when the system is supported and sensor data is good.
+[[entry]]
+id = "R03"
+kind = "requirement"
+ltl = "G ((ap_transition && supported && good) -> X(ap_nominal))"
+cstr = ["ap_transition", "ap_nominal", "ap_standby", "ap_maneuver"]
+
+# R04: NOMINAL -> MANEUVER when the sensor data is not good.
+[[entry]]
+id = "R04"
+kind = "requirement"
+ltl = "G ((ap_nominal && !good) -> X(ap_maneuver))"
+cstr = ["ap_transition", "ap_nominal", "ap_standby", "ap_maneuver"]
+
+# R05: NOMINAL -> STANDBY when the pilot is in control (standby).
+[[entry]]
+id = "R05"
+kind = "requirement"
+ltl = "G ((ap_nominal && standby) -> X(ap_standby))"
+cstr = ["ap_transition", "ap_nominal", "ap_standby", "ap_maneuver"]
+
+# R06: MANEUVER -> STANDBY when the pilot is in control and sensor data is good.
+[[entry]]
+id = "R06"
+kind = "requirement"
+ltl = "G ((ap_maneuver && standby && good) -> X(ap_standby))"
+cstr = ["ap_transition", "ap_nominal", "ap_standby", "ap_maneuver"]
+
+# R07: MANEUVER -> TRANSITION when the system is supported and sensor data is good.
+[[entry]]
+id = "R07"
+kind = "requirement"
+ltl = "G ((ap_maneuver && supported && good) -> X(ap_transition))"
+cstr = ["ap_transition", "ap_nominal", "ap_standby", "ap_maneuver"]
+
+# R08: STANDBY -> TRANSITION when the pilot is not in control (not standby).
+[[entry]]
+id = "R08"
+kind = "requirement"
+ltl = "G ((ap_standby && !standby) -> X(ap_transition))"
+cstr = ["ap_transition", "ap_nominal", "ap_standby", "ap_maneuver"]
+
+# R09: STANDBY -> MANEUVER when a failure occurs (apfail).
+[[entry]]
+id = "R09"
+kind = "requirement"
+ltl = "G ((ap_standby && apfail) -> X(ap_maneuver))"
+cstr = ["ap_transition", "ap_nominal", "ap_standby", "ap_maneuver"]
+
+# R10: Sensor NOMINAL -> FAULT when limits are exceeded.
+[[entry]]
+id = "R10"
+kind = "requirement"
+ltl = "G ((sen_nominal && limits) -> X(sen_fault))"
+cstr = ["sen_nominal", "sen_transition", "sen_fault"]
+
+# R11: Sensor NOMINAL -> TRANSITION when the autopilot is not requesting support.
+[[entry]]
+id = "R11"
+kind = "requirement"
+ltl = "G ((sen_nominal && !request) -> X(sen_transition))"
+cstr = ["sen_nominal", "sen_transition", "sen_fault", "request"]
+
+# R12: Sensor FAULT -> TRANSITION when the autopilot is not requesting support
+# and limits are not exceeded.
+[[entry]]
+id = "R12"
+kind = "requirement"
+ltl = "G ((sen_fault && !request && !limits) -> X(sen_transition))"
+cstr = ["sen_nominal", "sen_transition", "sen_fault", "request"]
+
+# R13: Sensor TRANSITION -> NOMINAL when the autopilot is requesting support
+# and reports the correct active mode.
+[[entry]]
+id = "R13"
+kind = "requirement"
+ltl = "G ((sen_transition && request && mode) -> X(sen_nominal))"
+cstr = ["sen_nominal", "sen_transition", "sen_fault", "request", "mode"]
+
+# D1: the autopilot is in exactly one state at a time.
+[[entry]]
+id = "D1"
+kind = "domain"
+ltl = "G ((ap_transition || ap_nominal || ap_standby || ap_maneuver) && !(ap_transition && ap_nominal) && !(ap_transition && ap_standby) && !(ap_transition && ap_maneuver) && !(ap_nominal && ap_standby) && !(ap_nominal && ap_maneuver) && !(ap_standby && ap_maneuver))"
+
+# D2: the sensor is in exactly one state at a time.
+[[entry]]
+id = "D2"
+kind = "domain"
+ltl = "G ((sen_nominal || sen_transition || sen_fault) && !(sen_nominal && sen_transition) && !(sen_nominal && sen_fault) && !(sen_transition && sen_fault))"
