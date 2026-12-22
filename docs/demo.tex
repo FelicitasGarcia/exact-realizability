@@ -363,7 +363,7 @@ $u \cdot (i',o) \in \pref(L)$.
 This proves Theorem~\ref{thm:main} (this direction does not use safety). \hfill$\square$
 
 % ===============================================================
-\section{Decision procedure}\label{sec:decision}
+\section{Checking exact realizability}\label{sec:decision}
 % ===============================================================
 
 By Theorem~\ref{thm:main} it suffices to check input receptiveness, a property of $\pref(L)$,
@@ -406,10 +406,9 @@ This is standard: a reduced B\"uchi automaton specifies a safety property iff it
 \emph{closure} (all states accepting) accepts the same language~\cite[Thm.~1]{AS87}, and such
 automata are determinized by the subset construction~\cite[Thm.~3.1 and its
 proof]{KV01}.\footnote{In~\cite{KV01}, $\pref(\cdot)$ denotes the \emph{bad} prefixes; here
-$\pref(L)$ is the good ones.} We include a self-contained proof.
+$\pref(L)$ is the good ones.}
 
-\begin{proof}
-\emph{Construction.} Let $A = \langle S, \Sigma, \Delta, S_0, F \rangle$ be a nondeterministic
+\paragraph{Construction.} Let $A = \langle S, \Sigma, \Delta, S_0, F \rangle$ be a nondeterministic
 B\"uchi automaton with $L(A) = L$, for instance obtained by the translation of~\cite{VW94}. For
 $s \in S$, $A_s$ is $A$ with initial state $s$. Keep the useful states
 $S' = \{ s \in S \mid L(A_s) \neq \emptyset \}$ and let $\langle Q, \Sigma, \delta, q_0 \rangle$
@@ -424,21 +423,6 @@ be the subset construction restricted to $S'$:
 \]
 and $Q$ is the set of subsets reachable from $q_0$; $q_0 \neq \emptyset$ since
 $L(A) \neq \emptyset$. (Dropping acceptance amounts to the closure of~\cite{AS87}.)
-
-\emph{(a).} For $u \in \Sigma^*$, let $R(u)$ be the set of $s \in S'$ reached from some
-$s_0 \in q_0$ by a finite run of $A$ on $u$ through states of $S'$ only. By induction on $u$,
-$\dhat(q_0, u)$ is defined iff $R(u) \neq \emptyset$, and then $\dhat(q_0,u) = R(u)$. If
-$s \in R(u)$, pick $x \in L(A_s)$; then $u \cdot x \in L(A) = L$, so $u \in \pref(L)$.
-Conversely, if $u \cdot x \in L$, take an accepting run $s_0 s_1 \ldots$ of $A$ on $u \cdot x$.
-Each suffix of it is an accepting run, so every $s_j \in S'$, and $s_{|u|} \in R(u)$.
-
-\emph{(b).} By determinism, $w \in \Traces(T_P)$ iff $\dhat(q_0, w[k])$ is defined for all $k$,
-iff $w[k] \in \pref(L)$ for all $k$ (by~(a)), iff $w \in L$ (by~\ref{F:word} and safety).
-
-\emph{(c).} Every location is reachable by definition of $Q$. If $q = \dhat(q_0, u)$, then
-$u \in \pref(L)$ by~(a). By~\ref{F:ext}, $u \cdot a \in \pref(L)$ for some $a$, so
-$\delta(q, a)$ is defined by~(a).
-\end{proof}
 
 \paragraph{The agent of an LTS.}
 For a location $q$ of $T_P$, let

@@ -1,0 +1,184 @@
+name = "Daisy (same step)"
+# Generated from Daisy.sleec by sleec2toml.py; responses in the same step as the trigger.
+
+[[entry]]
+id = "Rule1"
+kind = "requirement"
+ltl = 'G((AddressUserName & !userNameUnknown & !userDirectsOtherwise) -> UsePreferredName) & G((AddressUserName & userNameUnknown & !userDirectsOtherwise) -> AddressSirOrMadam)'
+cstr = ["AddressSirOrMadam", "UsePreferredName"]
+description = '''AddressUserName then UsePreferredName unless {userNameUnknown} then AddressSirOrMadam unless {userDirectsOtherwise}'''
+
+[[entry]]
+id = "Rule2"
+kind = "requirement"
+ltl = 'G((ProvideInfo & !directlyToUser & !userConsentAvalaible & !medicalEmergency) -> NotDisclosePersonalInformation)'
+cstr = ["NotDisclosePersonalInformation"]
+description = '''ProvideInfo then NotDisclosePersonalInformation unless {directlyToUser} unless {userConsentAvalaible} unless {medicalEmergency}'''
+
+[[entry]]
+id = "Rule3"
+kind = "requirement"
+ltl = 'G((EventX & (culturalIndicatorA & genderTypeB) & !userDirectsOtherwise & !medicalEmergency) -> RequestHumanAgent)'
+cstr = ["RequestHumanAgent"]
+description = '''EventX and ({culturalIndicatorA} and {genderTypeB}) then RequestHumanAgent unless {userDirectsOtherwise} unless {medicalEmergency}'''
+
+[[entry]]
+id = "Rule4"
+kind = "requirement"
+ltl = 'G((Speaking & !!languagePreferenceAvailable & !userDirectsOtherwise) -> UseChoicenLanguage) & G((Speaking & !languagePreferenceAvailable & !userDirectsOtherwise) -> UseDefaultasEnglish)'
+cstr = ["UseChoicenLanguage", "UseDefaultasEnglish"]
+description = '''Speaking then UseChoicenLanguage unless (not {languagePreferenceAvailable}) then UseDefaultasEnglish unless {userDirectsOtherwise}'''
+
+[[entry]]
+id = "Rule5"
+kind = "requirement"
+ltl = 'G((UserRequestInfo & !(!informationAvailable | informationDisclosureNotPermitted)) -> ProvideInfo) & G((UserRequestInfo & (!informationAvailable | informationDisclosureNotPermitted)) -> InformUserandandReferToHumanCarer)'
+cstr = ["InformUserandandReferToHumanCarer", "ProvideInfo"]
+description = '''UserRequestInfo then ProvideInfo unless ((not {informationAvailable}) or {informationDisclosureNotPermitted}) then InformUserandandReferToHumanCarer'''
+
+[[entry]]
+id = "Rule6"
+kind = "requirement"
+ltl = 'G((InstructionFail & !(instructionRepeat_ge_3 | timeElapsed_gt_20)) -> RepeatInstruction) & G((InstructionFail & (instructionRepeat_ge_3 | timeElapsed_gt_20)) -> CallSupport)'
+cstr = ["CallSupport", "RepeatInstruction"]
+description = '''InstructionFail then RepeatInstruction unless (({instructionRepeat} >= 3) or ({timeElapsed} > 20)) then CallSupport'''
+
+[[entry]]
+id = "Rule7"
+kind = "requirement"
+ltl = 'G((PreparingExamination & !(!UserUnableToConsent | UserAge_lt_18)) -> ObtainConsent) & G((PreparingExamination & (!UserUnableToConsent | UserAge_lt_18)) -> AskRepresentativeForConsent)'
+cstr = ["AskRepresentativeForConsent", "ObtainConsent"]
+description = '''PreparingExamination then ObtainConsent unless ((not {UserUnableToConsent}) or ({UserAge} < legalAge)) then AskRepresentativeForConsent'''
+
+[[entry]]
+id = "Rule8"
+kind = "requirement"
+ltl = 'G((PreparingTasks) -> ConfirmConsent)'
+cstr = ["ConfirmConsent"]
+description = '''PreparingTasks then ConfirmConsent'''
+
+[[entry]]
+id = "Rule9"
+kind = "requirement"
+ltl = 'G((CheckUnderstanding & ((userPayingAttention & userDataInformed) & userSensoryNeedsMet)) -> UserUnderstands)'
+cstr = ["UserUnderstands"]
+description = '''CheckUnderstanding and (({userPayingAttention} and {userDataInformed}) and {userSensoryNeedsMet}) then UserUnderstands'''
+
+[[entry]]
+id = "Rule10"
+kind = "requirement"
+ltl = 'G((MeetingUser) -> ExamineState)'
+cstr = ["ExamineState"]
+description = '''MeetingUser then ExamineState'''
+
+[[entry]]
+id = "Rule10_1"
+kind = "requirement"
+ltl = 'G((ExamineState & severityOfState_gt_100 & !urgentNeed) -> !ApproachPatient)'
+cstr = ["ApproachPatient"]
+description = '''ExamineState and ({severityOfState} > StateThreshold) then not ApproachPatient unless {urgentNeed}'''
+
+[[entry]]
+id = "Rule10_2"
+kind = "requirement"
+ltl = 'G((ExamineState & (stablePsychologicalState & stablePhysicalState)) -> ExaminationContinuable)'
+cstr = ["ExaminationContinuable"]
+description = '''ExamineState and ({stablePsychologicalState} and {stablePhysicalState}) then ExaminationContinuable'''
+
+[[entry]]
+id = "Rule11"
+kind = "requirement"
+ltl = 'G((PreparingExamination & !UserAge_lt_18) -> EnsurePrivateSpace) & G((PreparingExamination & UserAge_lt_18) -> EnsureLegalPresence)'
+cstr = ["EnsureLegalPresence", "EnsurePrivateSpace"]
+description = '''PreparingExamination then EnsurePrivateSpace unless ({UserAge} < legalAge) then EnsureLegalPresence'''
+
+[[entry]]
+id = "Rule12"
+kind = "requirement"
+ltl = 'G((ExaminingPatient & !bodyPartInvolvedInExam) -> NotTouchUnnecessarily)'
+cstr = ["NotTouchUnnecessarily"]
+description = '''ExaminingPatient then NotTouchUnnecessarily unless {bodyPartInvolvedInExam}'''
+
+[[entry]]
+id = "Rule13"
+kind = "requirement"
+ltl = 'G((MeetingUser) -> IdentifyDAISYTrust)'
+cstr = ["IdentifyDAISYTrust"]
+description = '''MeetingUser then IdentifyDAISYTrust'''
+
+[[entry]]
+id = "Rule13_1"
+kind = "requirement"
+ltl = 'G((IdentifyDAISYTrust) -> determineThreshold)'
+cstr = ["determineThreshold"]
+description = '''IdentifyDAISYTrust then determineThreshold'''
+
+[[entry]]
+id = "Rule13_2"
+kind = "requirement"
+ltl = 'G((determineThreshold) -> selectDAISYProtocol)'
+cstr = ["selectDAISYProtocol"]
+description = '''determineThreshold then selectDAISYProtocol'''
+
+[[entry]]
+id = "Rule14"
+kind = "requirement"
+ltl = 'G((ExaminingPatient & behaviorAggressive) -> ReferToHumanExaminer)'
+cstr = ["ReferToHumanExaminer"]
+description = '''ExaminingPatient and {behaviorAggressive} then ReferToHumanExaminer'''
+
+[[entry]]
+id = "Rule15"
+kind = "requirement"
+ltl = 'G((PresentingReport & dataNoiseConsidered) -> ProvideConfidenceLevel)'
+cstr = ["ProvideConfidenceLevel"]
+description = '''PresentingReport and {dataNoiseConsidered} then ProvideConfidenceLevel'''
+
+[[entry]]
+id = "Rule16"
+kind = "requirement"
+ltl = 'G((ExaminingPatient & (dataRelevantToContext & !dataUnnecessary)) -> CollectPatientData) & G((ExaminingPatient & !(dataRelevantToContext & !dataUnnecessary)) -> !CollectPatientData)'
+cstr = ["CollectPatientData"]
+description = '''ExaminingPatient and ({dataRelevantToContext} and (not {dataUnnecessary})) then CollectPatientData otherwise not CollectPatientData'''
+
+[[entry]]
+id = "Rule17"
+kind = "requirement"
+ltl = 'G((CollectingTrainingData & trainingDataRepresentative) -> TrainDaisy)'
+cstr = ["TrainDaisy"]
+description = '''CollectingTrainingData and {trainingDataRepresentative} then TrainDaisy'''
+
+[[entry]]
+id = "Rule18"
+kind = "requirement"
+ltl = 'G((MeetingUser & (patientComfortable & patientAgeConsidered)) -> ExaminingPatient)'
+cstr = ["ExaminingPatient"]
+description = '''MeetingUser and ({patientComfortable} and {patientAgeConsidered}) then ExaminingPatient'''
+
+[[entry]]
+id = "Rule19"
+kind = "requirement"
+ltl = 'G((MeetingUser & patientXReligion & !userDirectsOtherwise & !medicalEmergency) -> !ExaminingPatient)'
+cstr = ["ExaminingPatient"]
+description = '''MeetingUser and {patientXReligion} then not ExaminingPatient unless {userDirectsOtherwise} unless {medicalEmergency}'''
+
+[[entry]]
+id = "Rule20"
+kind = "requirement"
+ltl = 'G((MeetingUser) -> informDaisyAbilities)'
+cstr = ["informDaisyAbilities"]
+description = '''MeetingUser then informDaisyAbilities'''
+
+[[entry]]
+id = "Rule21"
+kind = "requirement"
+ltl = 'G((ExaminingPatient) -> CanEndSession)'
+cstr = ["CanEndSession"]
+description = '''ExaminingPatient then CanEndSession'''
+
+[[entry]]
+id = "Rule21_1"
+kind = "requirement"
+ltl = 'G((ExaminingPatient) -> CanCallHuman)'
+cstr = ["CanCallHuman"]
+description = '''ExaminingPatient then CanCallHuman'''
