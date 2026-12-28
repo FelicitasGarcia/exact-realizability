@@ -4,12 +4,13 @@
     exactreal fret  EXPORT.json [--only ID,ID] [--delay-outputs] [--out SPEC.toml]
     exactreal acore SPEC_FILE_OR_DIR [--out SPEC.toml | DIR]
     exactreal check SPEC [--hoa-dir DIR] [--source auto|spot|files] [--notion exact|standard|both]
-                         [--with-assumptions] [--goals R01,R08] [--no-witness] [--no-color]
+                         [--with-assumptions] [--goals R01,R08] [--no-witness] [--progress] [--no-color]
 """
 import argparse
 import os
 import re
 import sys
+from math import comb
 from pathlib import Path
 
 from .realizability import check, minimal_conflicts
@@ -127,6 +128,7 @@ def cmd_acore(args):
 
 
 def cmd_check(args):
+    sys.stdout.reconfigure(line_buffering=True)      # each line reaches a file or pipe as soon as it is printed
     spec = load_spec(args.spec)
     automata, where = build_automata(spec, args.hoa_dir, args.source)
     goals, dom = goals_and_domain(spec, automata, args.with_assumptions)
@@ -163,18 +165,21 @@ def cmd_check(args):
 
     by_name = {g.name: g for g in goals}
     for notion in notions:
-        cs = minimal_conflicts(goals, dom, notion)
-        count = paint(len(cs), 'red' if cs else 'green', 'bold')
-        print(heading(f'Minimal unrealizable sets: {notion}') + f'  ({count})')
-        if not cs:
-            print(paint('  ✔ none', 'green'))
-        for c in cs:
+        print(heading(f'Minimal unrealizable sets: {notion}'))
+
+        def show(c):
             print('  ' + paint('✘ ' + ' ∧ '.join(c), 'red', 'bold') + paint('   not realizable' + ('' if len(c) == 1 else ' together'), 'dim'))
             if args.witness and notion == 'exact':
                 r = check([by_name[n] for n in c], dom)
                 if r.witness:
                     print(paint('    conflict-inducing condition:', 'dim'))
                     print(witness_lines(r.witness))
+
+        def size(k):
+            print(paint(f'  · checking sets of {k} ({comb(len(goals), k)} subsets)', 'dim'))
+
+        cs = minimal_conflicts(goals, dom, notion, on_found=show, on_size=size if args.progress else None)
+        print(paint('  ✔ none', 'green') if not cs else paint(f'  {len(cs)} set{"s" if len(cs) > 1 else ""}', 'red', 'bold'))
 
 
 def main(argv=None):
@@ -212,6 +217,7 @@ def main(argv=None):
     c.add_argument('--goals', help='check only these goals together, e.g. R01,R08 (prints the conflict-inducing condition)')
     c.add_argument('--no-witness', dest='witness', action='store_false',
                    help='do not print the conflict-inducing condition of each exact set')
+    c.add_argument('--progress', action='store_true', help='print a line as the search starts each set size')
     for sp in (h, f, a, c):      # also accepted after the command; SUPPRESS keeps the global value
         sp.add_argument('--no-color', action='store_true', default=argparse.SUPPRESS, help='turn colors off')
     c.set_defaults(func=cmd_check)

@@ -172,22 +172,30 @@ def check_hoa(hoa, outputs=None, dom=(), name='automaton'):
     return check([goal(name, hoa, outputs)], dom)
 
 
-def minimal_conflicts(goals, dom=(), notion='exact'):
+def minimal_conflicts(goals, dom=(), notion='exact', on_found=None, on_size=None):
     """All minimal sets of goals that are not realizable together (every strict subset is).
 
     Such goals are not inconsistent: they can be satisfied together, but the environment can create a
-    conflict-inducing condition (see Result.witness) in which no output satisfies all of them."""
+    conflict-inducing condition (see Result.witness) in which no output satisfies all of them.
+    on_found(names) is called for each set as soon as it is found, on_size(k) before the sets of size k."""
     assert notion in ('exact', 'standard')
     goals = list(goals)
-    realizable, all_sub_ok, found = {frozenset(): True}, {frozenset(): True}, []
+    found, seen = [], []
     for k in range(1, len(goals) + 1):
+        if on_size:
+            on_size(k)
         for combo in combinations(goals, k):
+            # Every unrealizable set contains a minimal one, all of them smaller sets already found.
+            # So if none of them is inside combo, every strict subset of combo is realizable.
             s = frozenset(combo)
+            if any(f <= s for f in seen):
+                continue
             r = check(list(combo), dom)
-            realizable[s] = r.exact if notion == 'exact' else r.standard
-            all_sub_ok[s] = all(realizable[s - {g}] and all_sub_ok[s - {g}] for g in s)
-            if not realizable[s] and all_sub_ok[s]:
+            if not (r.exact if notion == 'exact' else r.standard):
                 found.append([g.name for g in combo])
+                seen.append(s)
+                if on_found:
+                    on_found(found[-1])
     return found
 
 
