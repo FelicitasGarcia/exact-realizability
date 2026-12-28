@@ -4,7 +4,7 @@
     exactreal fret  EXPORT.json [--only ID,ID] [--delay-outputs] [--out SPEC.toml]
     exactreal acore SPEC_FILE_OR_DIR [--out SPEC.toml | DIR]
     exactreal check SPEC [--hoa-dir DIR] [--source auto|spot|files] [--notion exact|standard|both]
-                         [--with-assumptions] [--goals R01,R08] [--no-witness] [--progress] [--no-color]
+                         [--with-assumptions] [--goals R01,R08] [--no-witness] [--progress] [--by-output] [--no-color]
 """
 import argparse
 import os
@@ -13,7 +13,7 @@ import sys
 from math import comb
 from pathlib import Path
 
-from .realizability import check, minimal_conflicts
+from .realizability import check, minimal_conflicts, output_groups
 from .acore import convert_dir, load_acore
 from .fret import load_fret, to_toml
 from .spec import build_automata, goals_and_domain, load_spec
@@ -143,6 +143,14 @@ def cmd_check(args):
     if args.with_assumptions:
         print(paint('  NOTE: assumptions are treated as domain properties (diagnostic only)', 'yellow'))
     notions = _both(args.notion, ('standard', 'exact'))
+    groups = [goals]
+    if args.by_output and not args.goals:
+        if dom:
+            sys.exit(f'{paint("error:", "red", "bold")} --by-output needs a spec without domain entries')
+        groups = output_groups(goals)
+        shared = [' ∧ '.join(g.name for g in c) for c in groups if len(c) > 1]
+        print(field('groups', f'{len(groups)} groups by shared output; with more than one goal: '
+                              + (', '.join(f'{{{c}}}' for c in shared) or 'none')))
 
     if args.goals:
         names = [n.strip() for n in args.goals.split(',')]
@@ -175,10 +183,14 @@ def cmd_check(args):
                     print(paint('    conflict-inducing condition:', 'dim'))
                     print(witness_lines(r.witness))
 
-        def size(k):
-            print(paint(f'  · checking sets of {k} ({comb(len(goals), k)} subsets)', 'dim'))
+        cs = []
+        for n, group in enumerate(groups, 1):
+            where = f'group {n}/{len(groups)}, ' if len(groups) > 1 else ''
 
-        cs = minimal_conflicts(goals, dom, notion, on_found=show, on_size=size if args.progress else None)
+            def size(k):
+                print(paint(f'  · {where}checking sets of {k} ({comb(len(group), k)} subsets)', 'dim'))
+
+            cs += minimal_conflicts(group, dom, notion, on_found=show, on_size=size if args.progress else None)
         print(paint('  ✔ none', 'green') if not cs else paint(f'  {len(cs)} set{"s" if len(cs) > 1 else ""}', 'red', 'bold'))
 
 
@@ -218,6 +230,8 @@ def main(argv=None):
     c.add_argument('--no-witness', dest='witness', action='store_false',
                    help='do not print the conflict-inducing condition of each exact set')
     c.add_argument('--progress', action='store_true', help='print a line as the search starts each set size')
+    c.add_argument('--by-output', action='store_true',
+                   help='search minimal sets within groups of goals that share outputs (no domain entries)')
     for sp in (h, f, a, c):      # also accepted after the command; SUPPRESS keeps the global value
         sp.add_argument('--no-color', action='store_true', default=argparse.SUPPRESS, help='turn colors off')
     c.set_defaults(func=cmd_check)

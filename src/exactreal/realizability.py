@@ -172,6 +172,20 @@ def check_hoa(hoa, outputs=None, dom=(), name='automaton'):
     return check([goal(name, hoa, outputs)], dom)
 
 
+def output_groups(goals):
+    """Split goals into groups that share no Cstr (goals are linked when their Cstr overlap).
+
+    Without a domain, if A and B share no Cstr and each is realizable, so is A ∪ B: the actor runs both
+    strategies side by side (B treats A's outputs as inputs, and copes with any value of them). So every
+    minimal unrealizable set lies inside one group, and minimal_conflicts can run on each group alone.
+    Proven for standard realizability; for exact realizability it is an assumption."""
+    groups = []
+    for g in goals:
+        hit = [c for c in groups if any(h.cstr & g.cstr for h in c)]
+        groups = [c for c in groups if c not in hit] + [sum(hit, []) + [g]]
+    return sorted((sorted(c, key=goals.index) for c in groups), key=lambda c: goals.index(c[0]))
+
+
 def minimal_conflicts(goals, dom=(), notion='exact', on_found=None, on_size=None):
     """All minimal sets of goals that are not realizable together (every strict subset is).
 
