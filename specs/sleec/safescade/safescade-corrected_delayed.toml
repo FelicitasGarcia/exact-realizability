@@ -6,161 +6,161 @@ name = "SafeSCAD corrected (delayed)"
 id = "R2"
 kind = "requirement"
 ltl = 'G((p_UserDriving & p_fullAttentionNeeded) -> X p_EnsureAlertness)'
-cstr = ["p_EnsureAlertness"]
+cstr = ["p_EnsureAlertness", "p_UserDriving"]
 
 [[entry]]
 id = "R2_1"
 kind = "requirement"
 ltl = 'G((p_EnsureAlertness) -> X p_TrackMetrics)'
-cstr = ["p_TrackMetrics"]
+cstr = ["p_EnsureAlertness", "p_TrackMetrics"]
 
 [[entry]]
 id = "R2_2"
 kind = "requirement"
 ltl = 'G((p_TrackMetrics & ((1 & !(p_hearRateVariability_b1)) & (1 & !(p_eyeMovements_b1)))) -> X p_Alert)'
-cstr = ["p_Alert"]
+cstr = ["p_Alert", "p_TrackMetrics"]
 
 [[entry]]
 id = "R3"
 kind = "requirement"
 ltl = 'G((p_SensorsConnect & !p_properlyPlaced) -> X p_InformUser)'
-cstr = ["p_InformUser"]
+cstr = ["p_InformUser", "p_SensorsConnect"]
 
 [[entry]]
 id = "R4"
 kind = "requirement"
 ltl = 'G((p_UserDriving & !(p_informationImportant | (!p_properlyPlaced | (p_userImpaired | (p_relevantObjectNearby | (p_blindSpot & p_objectNearby)))))) -> X !p_InformUser)'
-cstr = ["p_InformUser"]
+cstr = ["p_InformUser", "p_UserDriving"]
 
 [[entry]]
 id = "R5"
 kind = "requirement"
 ltl = 'G((p_FindInformation) -> X p_DetermineImportance)'
-cstr = ["p_DetermineImportance"]
+cstr = ["p_DetermineImportance", "p_FindInformation"]
 
 [[entry]]
 id = "R6"
 kind = "requirement"
 ltl = 'G((p_BaselineDiffers) -> X p_ConfirmWithUser)'
-cstr = ["p_ConfirmWithUser"]
+cstr = ["p_BaselineDiffers", "p_ConfirmWithUser"]
 
 [[entry]]
 id = "R7"
 kind = "requirement"
 ltl = 'G((p_UserWantsControl & ((p_health & p_hasLicense) & !p_substanceUse)) -> X p_UserDriving)'
-cstr = ["p_UserDriving"]
+cstr = ["p_UserDriving", "p_UserWantsControl"]
 
 [[entry]]
 id = "R7_1"
 kind = "requirement"
 ltl = 'G((p_UserWantsControl & (((!p_health | !p_hasLicense) | p_substanceUse) & p_obtainConsent)) -> X !p_UserDriving)'
-cstr = ["p_UserDriving"]
+cstr = ["p_UserDriving", "p_UserWantsControl"]
 
 [[entry]]
 id = "R7_1_dup2"
 kind = "requirement"
 ltl = 'G((p_UserWantsControl & (((!p_health | !p_hasLicense) | p_substanceUse) & p_obtainConsent)) -> X p_SytemTakesOver)'
-cstr = ["p_SytemTakesOver"]
+cstr = ["p_SytemTakesOver", "p_UserWantsControl"]
 
 [[entry]]
 id = "R8"
 kind = "requirement"
 ltl = 'G((p_UserEnters & (p_commonLanguage & p_userUnderstands)) -> X p_ObtainConsentForUserDrive)'
-cstr = ["p_ObtainConsentForUserDrive"]
+cstr = ["p_ObtainConsentForUserDrive", "p_UserEnters"]
 
 [[entry]]
 id = "R9_2"
 kind = "requirement"
 ltl = 'G((p_InformUser & !p_rulesFollowed) -> X p_RemindUser)'
-cstr = ["p_RemindUser"]
+cstr = ["p_InformUser", "p_RemindUser"]
 
 [[entry]]
 id = "R10"
 kind = "requirement"
 ltl = 'G((p_UserDriving & (p_relevantObjectNearby & !p_userNotice)) -> X p_InformUser)'
-cstr = ["p_InformUser"]
+cstr = ["p_InformUser", "p_UserDriving"]
 
 [[entry]]
 id = "R11"
 kind = "requirement"
 ltl = 'G((p_UserDriving) -> X p_TrackVisionField)'
-cstr = ["p_TrackVisionField"]
+cstr = ["p_TrackVisionField", "p_UserDriving"]
 
 [[entry]]
 id = "R11_1"
 kind = "requirement"
 ltl = 'G((p_TrackVisionField & (p_blindSpot & p_objectNearby)) -> X p_InformUser)'
-cstr = ["p_InformUser"]
+cstr = ["p_InformUser", "p_TrackVisionField"]
 
 [[entry]]
 id = "R12_1"
 kind = "requirement"
 ltl = 'G((p_ShowConsentForm & !p_obtainConsent) -> X p_StopAutonomousComponent)'
-cstr = ["p_StopAutonomousComponent"]
+cstr = ["p_ShowConsentForm", "p_StopAutonomousComponent"]
 
 [[entry]]
 id = "R13"
 kind = "requirement"
 ltl = 'G((p_PreparingSystem) -> X p_CreateConsentForm)'
-cstr = ["p_CreateConsentForm"]
+cstr = ["p_CreateConsentForm", "p_PreparingSystem"]
 
 [[entry]]
 id = "R13b"
 kind = "requirement"
 ltl = 'G((p_FirstInteractionUser) -> X p_ShowConsentForm)'
-cstr = ["p_ShowConsentForm"]
+cstr = ["p_FirstInteractionUser", "p_ShowConsentForm"]
 
 [[entry]]
 id = "R14"
 kind = "requirement"
 ltl = 'G((p_UserEnters & p_needsAccomodation) -> X p_EnsureAccessibility)'
-cstr = ["p_EnsureAccessibility"]
+cstr = ["p_EnsureAccessibility", "p_UserEnters"]
 
 [[entry]]
 id = "R15"
 kind = "requirement"
 ltl = 'G((p_PreparingSystem) -> X p_EnsureAlertIndependence)'
-cstr = ["p_EnsureAlertIndependence"]
+cstr = ["p_EnsureAlertIndependence", "p_PreparingSystem"]
 
 [[entry]]
 id = "R16"
 kind = "requirement"
 ltl = 'G((p_UserDriving & p_userImpaired) -> X p_InformUser)'
-cstr = ["p_InformUser"]
+cstr = ["p_InformUser", "p_UserDriving"]
 
 [[entry]]
 id = "R16_1"
 kind = "requirement"
 ltl = 'G((p_UserDriving & p_userImpaired & !p_warningSignalOff) -> X p_TakeControlForSafety)'
-cstr = ["p_TakeControlForSafety"]
+cstr = ["p_TakeControlForSafety", "p_UserDriving"]
 
 [[entry]]
 id = "R17"
 kind = "requirement"
 ltl = 'G((p_SystemDriving & p_decisionPoint & !p_userGivesControl) -> X p_UserDriving)'
-cstr = ["p_UserDriving"]
+cstr = ["p_SystemDriving", "p_UserDriving"]
 
 [[entry]]
 id = "R18"
 kind = "requirement"
 ltl = 'G((p_SystemOn) -> X p_UserCanTurnOffSystem)'
-cstr = ["p_UserCanTurnOffSystem"]
+cstr = ["p_SystemOn", "p_UserCanTurnOffSystem"]
 
 [[entry]]
 id = "R18_1"
 kind = "requirement"
 ltl = 'G((p_SystemOn) -> X p_UserCanTurnOffMonitoring)'
-cstr = ["p_UserCanTurnOffMonitoring"]
+cstr = ["p_SystemOn", "p_UserCanTurnOffMonitoring"]
 
 [[entry]]
 id = "R19"
 kind = "requirement"
 ltl = 'G((p_SystemDriving & !p_properlyPlaced) -> X p_StopUnfunctioningSensorAssistance)'
-cstr = ["p_StopUnfunctioningSensorAssistance"]
+cstr = ["p_StopUnfunctioningSensorAssistance", "p_SystemDriving"]
 
 [[entry]]
 id = "R20"
 kind = "requirement"
 ltl = 'G((p_SystemDriving & p_removeFeatureConsent) -> X p_StopUnfunctioningSensorAssistance)'
-cstr = ["p_StopUnfunctioningSensorAssistance"]
+cstr = ["p_StopUnfunctioningSensorAssistance", "p_SystemDriving"]
 

@@ -47,7 +47,7 @@ def spec(rules,x):
         for k,(c,r) in enumerate(seg):
             if r: add(base+([c] if c else [])+['!'+d for d,_ in seg[k+1:]],r)
         if other: add([trig,'!'+cond],other)
-        cs=sorted({r[1] for _,r in seg if r}|({other[1]} if other else set()))
+        cs=sorted({trig}|{r[1] for _,r in seg if r}|({other[1]} if other else set()))  # events are outputs, measures inputs
         out.append((name,' & '.join(cl),cs,text))
     return out
 if __name__=='__main__':

@@ -6,131 +6,131 @@ name = "DPA (delayed)"
 id = "R1"
 kind = "requirement"
 ltl = 'G((p_DPAMade & !((((((!p_controllerID | !p_controllerInfo) | !p_processorInfo) | !p_processorID) | !p_dpaPurpose) | !p_dpaNature) | !p_dpaCategories)) -> X p_DPAComplete) & G((p_DPAMade & ((((((!p_controllerID | !p_controllerInfo) | !p_processorInfo) | !p_processorID) | !p_dpaPurpose) | !p_dpaNature) | !p_dpaCategories)) -> X p_DPAIncomplete)'
-cstr = ["p_DPAComplete", "p_DPAIncomplete"]
+cstr = ["p_DPAComplete", "p_DPAIncomplete", "p_DPAMade"]
 
 [[entry]]
 id = "R2"
 kind = "requirement"
 ltl = 'G((p_DPAMade & ((p_dpaLength_b0_5) | p_dpaActive)) -> X p_DPAComplete) & G((p_DPAMade & !((p_dpaLength_b0_5) | p_dpaActive)) -> X p_DPATerminate)'
-cstr = ["p_DPAComplete", "p_DPATerminate"]
+cstr = ["p_DPAComplete", "p_DPAMade", "p_DPATerminate"]
 
 [[entry]]
 id = "R3"
 kind = "requirement"
 ltl = 'G((p_DPAUpdate & !(!p_specificControllerAuth | !p_genControllerAuth)) -> X p_EngageSubProcessor) & G((p_DPAUpdate & (!p_specificControllerAuth | !p_genControllerAuth)) -> X p_ObtainControllerConsent)'
-cstr = ["p_EngageSubProcessor", "p_ObtainControllerConsent"]
+cstr = ["p_DPAUpdate", "p_EngageSubProcessor", "p_ObtainControllerConsent"]
 
 [[entry]]
 id = "R4"
 kind = "requirement"
 ltl = 'G((p_ChangeSubProcessor & p_genControllerAuth) -> X p_InformController)'
-cstr = ["p_InformController"]
+cstr = ["p_ChangeSubProcessor", "p_InformController"]
 
 [[entry]]
 id = "R5"
 kind = "requirement"
 ltl = 'G((p_StartDPAProcess & (((p_controllerInstructions & p_personalData) & p_confidentialityEnsured) & p_securityEnsured) & !(p_lawRequires & p_informingAllowed)) -> X p_ProcessPersonalData) & G((p_StartDPAProcess & (((p_controllerInstructions & p_personalData) & p_confidentialityEnsured) & p_securityEnsured) & (p_lawRequires & p_informingAllowed)) -> X p_InformController)'
-cstr = ["p_InformController", "p_ProcessPersonalData"]
+cstr = ["p_InformController", "p_ProcessPersonalData", "p_StartDPAProcess"]
 
 [[entry]]
 id = "R6"
 kind = "requirement"
 ltl = 'G((p_InformController & ((p_personalData & p_confidentialityEnsured) & p_securityEnsured)) -> X p_ProcessPersonalData)'
-cstr = ["p_ProcessPersonalData"]
+cstr = ["p_InformController", "p_ProcessPersonalData"]
 
 [[entry]]
 id = "R7"
 kind = "requirement"
 ltl = 'G((p_RightsRequested) -> X p_AssistController)'
-cstr = ["p_AssistController"]
+cstr = ["p_AssistController", "p_RightsRequested"]
 
 [[entry]]
 id = "R8"
 kind = "requirement"
 ltl = 'G((p_RightsRequested) -> X p_RespondToRequest)'
-cstr = ["p_RespondToRequest"]
+cstr = ["p_RespondToRequest", "p_RightsRequested"]
 
 [[entry]]
 id = "R9"
 kind = "requirement"
 ltl = 'G((p_StartDPAProcess & (!p_securityEnsured | !p_dataCompliance)) -> X p_AssistController)'
-cstr = ["p_AssistController"]
+cstr = ["p_AssistController", "p_StartDPAProcess"]
 
 [[entry]]
 id = "R10"
 kind = "requirement"
 ltl = 'G((p_DataBreach) -> X p_InformSupervisor)'
-cstr = ["p_InformSupervisor"]
+cstr = ["p_DataBreach", "p_InformSupervisor"]
 
 [[entry]]
 id = "R11"
 kind = "requirement"
 ltl = 'G((p_DataBreach) -> X p_InformSubject)'
-cstr = ["p_InformSubject"]
+cstr = ["p_DataBreach", "p_InformSubject"]
 
 [[entry]]
 id = "R12"
 kind = "requirement"
 ltl = 'G((p_EvaluateDPAProcess & (!p_measureTaken & ((p_riskLevel_b1 & p_riskLevel_b2) & !0))) -> X !p_StartDPAProcess)'
-cstr = ["p_StartDPAProcess"]
+cstr = ["p_EvaluateDPAProcess", "p_StartDPAProcess"]
 
 [[entry]]
 id = "R13"
 kind = "requirement"
 ltl = 'G((p_EvaluateDPAProcess & (!p_measureTaken & ((p_riskLevel_b1 & p_riskLevel_b2) & !0))) -> X p_InformSupervisor)'
-cstr = ["p_InformSupervisor"]
+cstr = ["p_EvaluateDPAProcess", "p_InformSupervisor"]
 
 [[entry]]
 id = "R14"
 kind = "requirement"
 ltl = 'G((p_StartDPAProcess & (!(p_dpaLength_b0_5) | !p_dpaActive)) -> X p_RemovePersonalData)'
-cstr = ["p_RemovePersonalData"]
+cstr = ["p_RemovePersonalData", "p_StartDPAProcess"]
 
 [[entry]]
 id = "R15"
 kind = "requirement"
 ltl = 'G((p_StartDPAProcess & (p_controllerInstructions & !p_rulesConform)) -> X p_InformController)'
-cstr = ["p_InformController"]
+cstr = ["p_InformController", "p_StartDPAProcess"]
 
 [[entry]]
 id = "R16"
 kind = "requirement"
 ltl = 'G((p_StartDPAProcess & !p_art28Compliance) -> X p_ProvideControllerInformation)'
-cstr = ["p_ProvideControllerInformation"]
+cstr = ["p_ProvideControllerInformation", "p_StartDPAProcess"]
 
 [[entry]]
 id = "R17"
 kind = "requirement"
 ltl = 'G((p_AuditsOccur & ((((1 & !(p_auditType_b1)) | ((p_auditType_b1) & !0)) | (1 & !(p_auditorType_b1))) | ((p_auditorType_b1) & !0))) -> X p_AllowAudits)'
-cstr = ["p_AllowAudits"]
+cstr = ["p_AllowAudits", "p_AuditsOccur"]
 
 [[entry]]
 id = "R18"
 kind = "requirement"
 ltl = 'G((p_AuditsOccur & ((((1 & !(p_auditType_b1)) | ((p_auditType_b1) & !0)) | (1 & !(p_auditorType_b1))) | ((p_auditorType_b1) & !0))) -> X p_HelpAuditors)'
-cstr = ["p_HelpAuditors"]
+cstr = ["p_AuditsOccur", "p_HelpAuditors"]
 
 [[entry]]
 id = "R19"
 kind = "requirement"
 ltl = 'G((p_EngageSubProcessor) -> X p_ImposeObligationsOnSubProcessor)'
-cstr = ["p_ImposeObligationsOnSubProcessor"]
+cstr = ["p_EngageSubProcessor", "p_ImposeObligationsOnSubProcessor"]
 
 [[entry]]
 id = "R20"
 kind = "requirement"
 ltl = 'G((p_EngageSubProcessor) -> X p_TakeLiabilityForSubProcessor)'
-cstr = ["p_TakeLiabilityForSubProcessor"]
+cstr = ["p_EngageSubProcessor", "p_TakeLiabilityForSubProcessor"]
 
 [[entry]]
 id = "R21"
 kind = "requirement"
 ltl = 'G((p_EvaluateSecurity & !(p_personalData & (((((1 & !(p_typesOfRisk_b1)) | ((p_typesOfRisk_b1) & !(p_typesOfRisk_b1 & p_typesOfRisk_b2))) | ((p_typesOfRisk_b1 & p_typesOfRisk_b2) & !(p_typesOfRisk_b1 & p_typesOfRisk_b2 & p_typesOfRisk_b3))) | ((p_typesOfRisk_b1 & p_typesOfRisk_b2 & p_typesOfRisk_b3) & !0)) & (p_riskLevel_b1)))) -> X p_PassSecurity) & G((p_EvaluateSecurity & (p_personalData & (((((1 & !(p_typesOfRisk_b1)) | ((p_typesOfRisk_b1) & !(p_typesOfRisk_b1 & p_typesOfRisk_b2))) | ((p_typesOfRisk_b1 & p_typesOfRisk_b2) & !(p_typesOfRisk_b1 & p_typesOfRisk_b2 & p_typesOfRisk_b3))) | ((p_typesOfRisk_b1 & p_typesOfRisk_b2 & p_typesOfRisk_b3) & !0)) & (p_riskLevel_b1)))) -> X p_InformController)'
-cstr = ["p_InformController", "p_PassSecurity"]
+cstr = ["p_EvaluateSecurity", "p_InformController", "p_PassSecurity"]
 
 [[entry]]
 id = "R22"
 kind = "requirement"
 ltl = 'G((p_InformController & p_genControllerAuth) -> X p_CanObjectToChange)'
-cstr = ["p_CanObjectToChange"]
+cstr = ["p_CanObjectToChange", "p_InformController"]
 

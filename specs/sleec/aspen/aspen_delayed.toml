@@ -6,131 +6,131 @@ name = "ASPEN (delayed)"
 id = "R1"
 kind = "requirement"
 ltl = 'G((p_EncounterHuman & (p_sameLanguage & p_humanUnderstands)) -> X p_InformHuman)'
-cstr = ["p_InformHuman"]
+cstr = ["p_EncounterHuman", "p_InformHuman"]
 
 [[entry]]
 id = "R2"
 kind = "requirement"
 ltl = 'G((p_EncounterHuman) -> X p_IdentifyActivity)'
-cstr = ["p_IdentifyActivity"]
+cstr = ["p_EncounterHuman", "p_IdentifyActivity"]
 
 [[entry]]
 id = "R2_1"
 kind = "requirement"
 ltl = 'G((p_IdentifyActivity & p_unrelatedActivity) -> X !p_StoreData)'
-cstr = ["p_StoreData"]
+cstr = ["p_IdentifyActivity", "p_StoreData"]
 
 [[entry]]
 id = "R3"
 kind = "requirement"
 ltl = 'G((p_HumanNearby & p_environmentDangerous) -> X p_InformHuman)'
-cstr = ["p_InformHuman"]
+cstr = ["p_HumanNearby", "p_InformHuman"]
 
 [[entry]]
 id = "R4"
 kind = "requirement"
 ltl = 'G((p_PreparingDrone & p_onIndigenousLand & !p_landTreatyInPlace) -> X !p_DeployDrone) & G((p_PreparingDrone & p_onIndigenousLand & p_landTreatyInPlace) -> X p_DeployDrone)'
-cstr = ["p_DeployDrone"]
+cstr = ["p_DeployDrone", "p_PreparingDrone"]
 
 [[entry]]
 id = "R5"
 kind = "requirement"
 ltl = 'G((p_DeployDrone & p_relevantLand) -> X p_MonitorLand)'
-cstr = ["p_MonitorLand"]
+cstr = ["p_DeployDrone", "p_MonitorLand"]
 
 [[entry]]
 id = "R6"
 kind = "requirement"
 ltl = 'G((p_CollectSample) -> X p_AvoidInterference)'
-cstr = ["p_AvoidInterference"]
+cstr = ["p_AvoidInterference", "p_CollectSample"]
 
 [[entry]]
 id = "R6_1"
 kind = "requirement"
 ltl = 'G((p_DeployDrone) -> X p_AvoidInterference)'
-cstr = ["p_AvoidInterference"]
+cstr = ["p_AvoidInterference", "p_DeployDrone"]
 
 [[entry]]
 id = "R7"
 kind = "requirement"
 ltl = 'G((p_PreparingDrone) -> X p_UpdateTerritories)'
-cstr = ["p_UpdateTerritories"]
+cstr = ["p_PreparingDrone", "p_UpdateTerritories"]
 
 [[entry]]
 id = "R7_1"
 kind = "requirement"
 ltl = 'G((p_PreparingDrone & p_privateTerritory) -> X !p_DeployDrone)'
-cstr = ["p_DeployDrone"]
+cstr = ["p_DeployDrone", "p_PreparingDrone"]
 
 [[entry]]
 id = "R7_2"
 kind = "requirement"
 ltl = 'G((p_DeployDrone & p_privateTerritory) -> X p_ExitArea)'
-cstr = ["p_ExitArea"]
+cstr = ["p_DeployDrone", "p_ExitArea"]
 
 [[entry]]
 id = "R8"
 kind = "requirement"
 ltl = 'G((p_DeployDrone) -> X p_MonitorCarbon)'
-cstr = ["p_MonitorCarbon"]
+cstr = ["p_DeployDrone", "p_MonitorCarbon"]
 
 [[entry]]
 id = "R8_1"
 kind = "requirement"
 ltl = 'G((p_DeployDrone & ((p_carbonFootprint_b1) & !(p_benefits_b1))) -> X p_InformKeeper)'
-cstr = ["p_InformKeeper"]
+cstr = ["p_DeployDrone", "p_InformKeeper"]
 
 [[entry]]
 id = "R9"
 kind = "requirement"
 ltl = 'G((p_TakePictures & p_humanIdentified & !p_unrelatedActivity) -> X p_AnonymizeHuman) & G((p_TakePictures & p_humanIdentified & p_unrelatedActivity) -> X p_DeletePictures)'
-cstr = ["p_AnonymizeHuman", "p_DeletePictures"]
+cstr = ["p_AnonymizeHuman", "p_DeletePictures", "p_TakePictures"]
 
 [[entry]]
 id = "R10"
 kind = "requirement"
 ltl = 'G((p_ImplementASPEN) -> X p_EnsureCompliance)'
-cstr = ["p_EnsureCompliance"]
+cstr = ["p_EnsureCompliance", "p_ImplementASPEN"]
 
 [[entry]]
 id = "R11"
 kind = "requirement"
 ltl = 'G((p_DeployDrone & !(p_flightCondition_b1 & p_flightCondition_b2) & !(1 & !(p_flightCondition_b1))) -> X p_ReturnHome) & G((p_DeployDrone & !(p_flightCondition_b1 & p_flightCondition_b2) & (1 & !(p_flightCondition_b1))) -> X p_GroundDrone)'
-cstr = ["p_GroundDrone", "p_ReturnHome"]
+cstr = ["p_DeployDrone", "p_GroundDrone", "p_ReturnHome"]
 
 [[entry]]
 id = "R11_cont"
 kind = "requirement"
 ltl = 'G((p_ReturnHome) -> X p_InformKeeper)'
-cstr = ["p_InformKeeper"]
+cstr = ["p_InformKeeper", "p_ReturnHome"]
 
 [[entry]]
 id = "R11_cont_1"
 kind = "requirement"
 ltl = 'G((p_GroundDrone) -> X p_InformKeeper)'
-cstr = ["p_InformKeeper"]
+cstr = ["p_GroundDrone", "p_InformKeeper"]
 
 [[entry]]
 id = "R12_1"
 kind = "requirement"
 ltl = 'G((p_EncounterWildlife & p_wildlifeInteractswithDrone) -> X p_InformKeeper)'
-cstr = ["p_InformKeeper"]
+cstr = ["p_EncounterWildlife", "p_InformKeeper"]
 
 [[entry]]
 id = "R13"
 kind = "requirement"
 ltl = 'G((p_PreparingDrone & (((1 & !(p_battery_b1)) | (1 & !(p_store_b1))) | p_damages)) -> X !p_DeployDrone)'
-cstr = ["p_DeployDrone"]
+cstr = ["p_DeployDrone", "p_PreparingDrone"]
 
 [[entry]]
 id = "R14"
 kind = "requirement"
 ltl = 'G((p_DeployDrone & p_damages) -> X p_InformKeeper)'
-cstr = ["p_InformKeeper"]
+cstr = ["p_DeployDrone", "p_InformKeeper"]
 
 [[entry]]
 id = "R14_1"
 kind = "requirement"
 ltl = 'G((p_DeployDrone & p_damages) -> X p_GroundDrone)'
-cstr = ["p_GroundDrone"]
+cstr = ["p_DeployDrone", "p_GroundDrone"]
 

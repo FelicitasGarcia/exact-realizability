@@ -6,179 +6,179 @@ name = "DressAssist (delayed)"
 id = "Rule1"
 kind = "requirement"
 ltl = 'G((p_CurtainOpenRqt & !p_userUnderDressed & !(p_userDistressed_b2)) -> X p_CurtainsOpened) & G((p_CurtainOpenRqt & p_userUnderDressed & !(p_userDistressed_b2)) -> X p_RefuseRequest) & G((p_CurtainOpenRqt & (p_userDistressed_b2)) -> X p_CurtainsOpened)'
-cstr = ["p_CurtainsOpened", "p_RefuseRequest"]
+cstr = ["p_CurtainOpenRqt", "p_CurtainsOpened", "p_RefuseRequest"]
 
 [[entry]]
 id = "Rule2"
 kind = "requirement"
 ltl = 'G((p_DressingStarted & !p_medicalEmergency & !(p_buildingFloor_b4) & !(p_roomDark & p_notVisible) & !!p_userAssent) -> X p_CloseCurtains)'
-cstr = ["p_CloseCurtains"]
+cstr = ["p_CloseCurtains", "p_DressingStarted"]
 
 [[entry]]
 id = "Rule3"
 kind = "requirement"
 ltl = 'G((p_EmotionRecognitionDetected & (p_userDistressed_b2) & !p_consentGrantedwithinXmonths & !(!p_competentIndicatorRequired | !p_competentToGrantConsent)) -> X p_InformUser)'
-cstr = ["p_InformUser"]
+cstr = ["p_EmotionRecognitionDetected", "p_InformUser"]
 
 [[entry]]
 id = "Rule4"
 kind = "requirement"
 ltl = 'G((p_DressingStarted & (p_dressPreferenceTypeA & p_genderTypeB) & !p_userAdvices & !p_medicalEmergency & !p_clothingItemNotFound & !p_userRequiresAdaptiveClothing) -> X p_DressinginClotingX) & G((p_DressingStarted & (p_dressPreferenceTypeA & p_genderTypeB) & p_clothingItemNotFound & !p_userRequiresAdaptiveClothing) -> X p_InformUser)'
-cstr = ["p_DressinginClotingX", "p_InformUser"]
+cstr = ["p_DressingStarted", "p_DressinginClotingX", "p_InformUser"]
 
 [[entry]]
 id = "Rule5"
 kind = "requirement"
 ltl = 'G((p_InteractionStarted & !p_medicalEmergency & !!p_userConfused & !p_contextuallyObvious & !(p_theUserHasBeenInformed & !p_userConfused)) -> X p_InformUserThisIsAgentnotHuman)'
-cstr = ["p_InformUserThisIsAgentnotHuman"]
+cstr = ["p_InformUserThisIsAgentnotHuman", "p_InteractionStarted"]
 
 [[entry]]
 id = "Rule6"
 kind = "requirement"
 ltl = 'G((p_UserRequestInfo & !!p_informationAvailable & !p_informationDisclosureNotPermitted & !p_sensitiveInformationX) -> X p_ProvideInfo) & G((p_UserRequestInfo & !p_informationAvailable & !p_informationDisclosureNotPermitted & !p_sensitiveInformationX) -> X p_InformUserandandReferToHumanCarer) & G((p_UserRequestInfo & p_informationDisclosureNotPermitted & !p_sensitiveInformationX) -> X p_InformUserandandReferToHumanCarer) & G((p_UserRequestInfo & p_sensitiveInformationX) -> X p_InformUserandandReferToHumanCarer)'
-cstr = ["p_InformUserandandReferToHumanCarer", "p_ProvideInfo"]
+cstr = ["p_InformUserandandReferToHumanCarer", "p_ProvideInfo", "p_UserRequestInfo"]
 
 [[entry]]
 id = "Rule7"
 kind = "requirement"
 ltl = 'G((p_DressingStarted & !((p_userCompetenceIndicator_b5_0) & !(p_userCompetenceIndicator_b5_0 & p_userCompetenceIndicator_b5_5)) & !p_medicalEmergency & !(p_withholdingActivityPhysicalHarm_b1) & !p_consentGranted & !!p_consentIndicatorRequired & !(p_consentIndicatorisWithdrawn | p_consentIndicatorisRevoked)) -> X p_ObtainAssent) & G((p_DressingStarted & ((p_userCompetenceIndicator_b5_0) & !(p_userCompetenceIndicator_b5_0 & p_userCompetenceIndicator_b5_5)) & !p_medicalEmergency & !(p_withholdingActivityPhysicalHarm_b1) & !p_consentGranted & !!p_consentIndicatorRequired & !(p_consentIndicatorisWithdrawn | p_consentIndicatorisRevoked)) -> X p_CheckForandObtainProxy) & G((p_DressingStarted & (p_consentIndicatorisWithdrawn | p_consentIndicatorisRevoked)) -> X p_StopActivity)'
-cstr = ["p_CheckForandObtainProxy", "p_ObtainAssent", "p_StopActivity"]
+cstr = ["p_CheckForandObtainProxy", "p_DressingStarted", "p_ObtainAssent", "p_StopActivity"]
 
 [[entry]]
 id = "Rule7_1"
 kind = "requirement"
 ltl = 'G((p_AdmininisteringMedication & !((p_userCompetenceIndicator_b5_0) & !(p_userCompetenceIndicator_b5_0 & p_userCompetenceIndicator_b5_5)) & !p_medicalEmergency & !(p_withholdingActivityPhysicalHarm_b1) & !p_consentGranted & !!p_consentIndicatorRequired & !(p_consentIndicatorisWithdrawn | p_consentIndicatorisRevoked)) -> X p_ObtainAssent) & G((p_AdmininisteringMedication & ((p_userCompetenceIndicator_b5_0) & !(p_userCompetenceIndicator_b5_0 & p_userCompetenceIndicator_b5_5)) & !p_medicalEmergency & !(p_withholdingActivityPhysicalHarm_b1) & !p_consentGranted & !!p_consentIndicatorRequired & !(p_consentIndicatorisWithdrawn | p_consentIndicatorisRevoked)) -> X p_CheckForandObtainProxy) & G((p_AdmininisteringMedication & (p_consentIndicatorisWithdrawn | p_consentIndicatorisRevoked)) -> X p_StopActivity)'
-cstr = ["p_CheckForandObtainProxy", "p_ObtainAssent", "p_StopActivity"]
+cstr = ["p_AdmininisteringMedication", "p_CheckForandObtainProxy", "p_ObtainAssent", "p_StopActivity"]
 
 [[entry]]
 id = "Rule8"
 kind = "requirement"
 ltl = 'G((p_CollectionStarted) -> X p_StoreMinInfo)'
-cstr = ["p_StoreMinInfo"]
+cstr = ["p_CollectionStarted", "p_StoreMinInfo"]
 
 [[entry]]
 id = "Rule9"
 kind = "requirement"
 ltl = 'G((p_DressingStarted & !(p_medicalEmergency | p_userAdvices)) -> X p_CloseDoor)'
-cstr = ["p_CloseDoor"]
+cstr = ["p_CloseDoor", "p_DressingStarted"]
 
 [[entry]]
 id = "Rule10"
 kind = "requirement"
 ltl = 'G((p_UserSaysStop & !(p_riskLevel_b1)) -> X p_RobotStop) & G((p_UserSaysStop & (p_riskLevel_b1)) -> X p_AskToFinishFirst)'
-cstr = ["p_AskToFinishFirst", "p_RobotStop"]
+cstr = ["p_AskToFinishFirst", "p_RobotStop", "p_UserSaysStop"]
 
 [[entry]]
 id = "Rule11_1"
 kind = "requirement"
 ltl = 'G((p_UserInStress) -> X p_ShowEmpathy)'
-cstr = ["p_ShowEmpathy"]
+cstr = ["p_ShowEmpathy", "p_UserInStress"]
 
 [[entry]]
 id = "Rule11_2"
 kind = "requirement"
 ltl = 'G((p_UserInStress) -> X p_OfferHelp)'
-cstr = ["p_OfferHelp"]
+cstr = ["p_OfferHelp", "p_UserInStress"]
 
 [[entry]]
 id = "Rule12"
 kind = "requirement"
 ltl = 'G((p_DressingStarted & !p_medicalEmergency) -> X !p_CautionWhereOrWhenTouching)'
-cstr = ["p_CautionWhereOrWhenTouching"]
+cstr = ["p_CautionWhereOrWhenTouching", "p_DressingStarted"]
 
 [[entry]]
 id = "Rule13"
 kind = "requirement"
 ltl = 'G((p_UserExpressDiscomfort) -> X p_RobotStop)'
-cstr = ["p_RobotStop"]
+cstr = ["p_RobotStop", "p_UserExpressDiscomfort"]
 
 [[entry]]
 id = "Rule14"
 kind = "requirement"
 ltl = 'G((p_PersonAsksforData & (!p_consentGranted | p_unauthorizedPersonInRoom)) -> X !p_sharePersonalDataAndInformWhy)'
-cstr = ["p_sharePersonalDataAndInformWhy"]
+cstr = ["p_PersonAsksforData", "p_sharePersonalDataAndInformWhy"]
 
 [[entry]]
 id = "Rule16"
 kind = "requirement"
 ltl = 'G((p_InteractionStarted) -> X p_KeepLogOfFrequentActivities)'
-cstr = ["p_KeepLogOfFrequentActivities"]
+cstr = ["p_InteractionStarted", "p_KeepLogOfFrequentActivities"]
 
 [[entry]]
 id = "Rule16_1"
 kind = "requirement"
 ltl = 'G((p_KeepLogOfFrequentActivities & !p_minimumFrequency) -> X p_SuggestPerformingActions)'
-cstr = ["p_SuggestPerformingActions"]
+cstr = ["p_KeepLogOfFrequentActivities", "p_SuggestPerformingActions"]
 
 [[entry]]
 id = "Rule17"
 kind = "requirement"
 ltl = 'G((p_InteractingWithNonPatients) -> X p_DetermineSensitivityLevel)'
-cstr = ["p_DetermineSensitivityLevel"]
+cstr = ["p_DetermineSensitivityLevel", "p_InteractingWithNonPatients"]
 
 [[entry]]
 id = "Rule18"
 kind = "requirement"
 ltl = 'G((p_DetectUrgentHealthIssue) -> X p_InformEmergencyContactAndHealthOrgs)'
-cstr = ["p_InformEmergencyContactAndHealthOrgs"]
+cstr = ["p_DetectUrgentHealthIssue", "p_InformEmergencyContactAndHealthOrgs"]
 
 [[entry]]
 id = "Rule19"
 kind = "requirement"
 ltl = 'G((p_FirstMeetingUser) -> X p_ObtainEmergencyContact)'
-cstr = ["p_ObtainEmergencyContact"]
+cstr = ["p_FirstMeetingUser", "p_ObtainEmergencyContact"]
 
 [[entry]]
 id = "Rule20_1"
 kind = "requirement"
 ltl = 'G((p_UserDiscussingPrivateInfo) -> X p_InformUserPrivateInformation)'
-cstr = ["p_InformUserPrivateInformation"]
+cstr = ["p_InformUserPrivateInformation", "p_UserDiscussingPrivateInfo"]
 
 [[entry]]
 id = "Rule20_1_dup2"
 kind = "requirement"
 ltl = 'G((p_UserDiscussingPrivateInfo & p_irrelevant) -> X p_DiscardInformation)'
-cstr = ["p_DiscardInformation"]
+cstr = ["p_DiscardInformation", "p_UserDiscussingPrivateInfo"]
 
 [[entry]]
 id = "Rule20_2"
 kind = "requirement"
 ltl = 'G((p_InformUserPrivateInformation) -> X p_ChangeSubject)'
-cstr = ["p_ChangeSubject"]
+cstr = ["p_ChangeSubject", "p_InformUserPrivateInformation"]
 
 [[entry]]
 id = "Rule21"
 kind = "requirement"
 ltl = 'G((p_DesigningAgent & (p_anthropomorphicNecessary | p_anthropomorphicAppearance)) -> X p_InformUserOfLimitations)'
-cstr = ["p_InformUserOfLimitations"]
+cstr = ["p_DesigningAgent", "p_InformUserOfLimitations"]
 
 [[entry]]
 id = "Rule22"
 kind = "requirement"
 ltl = 'G((p_DeployingAgent & ((p_numDaysDeployed_b3_5) & (p_numHoursDeployed_b5_5))) -> X p_ReviewInteraction)'
-cstr = ["p_ReviewInteraction"]
+cstr = ["p_DeployingAgent", "p_ReviewInteraction"]
 
 [[entry]]
 id = "Rule23"
 kind = "requirement"
 ltl = 'G((p_InteractionStarted) -> X p_RecordFashionBasedOnOccasion)'
-cstr = ["p_RecordFashionBasedOnOccasion"]
+cstr = ["p_InteractionStarted", "p_RecordFashionBasedOnOccasion"]
 
 [[entry]]
 id = "Rule24"
 kind = "requirement"
 ltl = 'G((p_DressingStarted & p_clothingChoiceInappropriate & !p_userAdamant) -> X p_RecommendOtherwise)'
-cstr = ["p_RecommendOtherwise"]
+cstr = ["p_DressingStarted", "p_RecommendOtherwise"]
 
 [[entry]]
 id = "Rule25"
 kind = "requirement"
 ltl = 'G((p_UserHasDifferentCulture) -> X p_EnsureDesiredLanguageAvailable)'
-cstr = ["p_EnsureDesiredLanguageAvailable"]
+cstr = ["p_EnsureDesiredLanguageAvailable", "p_UserHasDifferentCulture"]
 
 [[entry]]
 id = "Rule26"
 kind = "requirement"
 ltl = 'G((p_InteractionStarted & !(p_numTotalInteractions_b3_0) & !p_userWantsHumanSubsequently & !p_userWantsNoHuman) -> X p_EnsureHumanCarerPresent)'
-cstr = ["p_EnsureHumanCarerPresent"]
+cstr = ["p_EnsureHumanCarerPresent", "p_InteractionStarted"]
 

@@ -6,185 +6,185 @@ name = "ALMI (delayed)"
 id = "R2"
 kind = "requirement"
 ltl = 'G((p_AgentDeployed) -> X p_TrackTime)'
-cstr = ["p_TrackTime"]
+cstr = ["p_AgentDeployed", "p_TrackTime"]
 
 [[entry]]
 id = "R2_1"
 kind = "requirement"
 ltl = 'G((p_TrackTime & (p_timeBetweenMeals_b28800_5)) -> X p_InformCaregiver)'
-cstr = ["p_InformCaregiver"]
+cstr = ["p_InformCaregiver", "p_TrackTime"]
 
 [[entry]]
 id = "R2_2"
 kind = "requirement"
 ltl = 'G((p_TrackTime & (p_timeBetweenMeals_b28800_5)) -> X p_GiveSuggestion)'
-cstr = ["p_GiveSuggestion"]
+cstr = ["p_GiveSuggestion", "p_TrackTime"]
 
 [[entry]]
 id = "R3"
 kind = "requirement"
 ltl = 'G((p_HumanOnFloor & !!p_humanAssents) -> X p_CallEmergencyServices) & G((p_HumanOnFloor & !p_humanAssents) -> X !p_CallEmergencyServices)'
-cstr = ["p_CallEmergencyServices"]
+cstr = ["p_CallEmergencyServices", "p_HumanOnFloor"]
 
 [[entry]]
 id = "R4"
 kind = "requirement"
 ltl = 'G((p_InterfereSafely & !p_safePathFound & !p_userOccupied) -> X p_InformUser)'
-cstr = ["p_InformUser"]
+cstr = ["p_InformUser", "p_InterfereSafely"]
 
 [[entry]]
 id = "R5"
 kind = "requirement"
 ltl = 'G((p_UserWantsToCook) -> X p_AllowUserToCook)'
-cstr = ["p_AllowUserToCook"]
+cstr = ["p_AllowUserToCook", "p_UserWantsToCook"]
 
 [[entry]]
 id = "R5_1"
 kind = "requirement"
 ltl = 'G((p_AllowUserToCook & (p_hazardDetected | ((p_riskLevel_b2) & !0))) -> X p_InterfereSafely)'
-cstr = ["p_InterfereSafely"]
+cstr = ["p_AllowUserToCook", "p_InterfereSafely"]
 
 [[entry]]
 id = "R6"
 kind = "requirement"
 ltl = 'G((p_UserHasLimitation) -> X p_InformUser)'
-cstr = ["p_InformUser"]
+cstr = ["p_InformUser", "p_UserHasLimitation"]
 
 [[entry]]
 id = "R7"
 kind = "requirement"
 ltl = 'G((p_UserWantsToCook) -> X p_CheckTemperature)'
-cstr = ["p_CheckTemperature"]
+cstr = ["p_CheckTemperature", "p_UserWantsToCook"]
 
 [[entry]]
 id = "R7_1"
 kind = "requirement"
 ltl = 'G((p_CheckTemperature & p_hazardDetected) -> X p_InformUser)'
-cstr = ["p_InformUser"]
+cstr = ["p_CheckTemperature", "p_InformUser"]
 
 [[entry]]
 id = "R8"
 kind = "requirement"
 ltl = 'G((p_FoodPreparation) -> X p_TrackTime)'
-cstr = ["p_TrackTime"]
+cstr = ["p_FoodPreparation", "p_TrackTime"]
 
 [[entry]]
 id = "R8_1"
 kind = "requirement"
 ltl = 'G((p_TrackTime) -> X p_InformUser)'
-cstr = ["p_InformUser"]
+cstr = ["p_InformUser", "p_TrackTime"]
 
 [[entry]]
 id = "R9"
 kind = "requirement"
 ltl = 'G((p_MeetingUser) -> X p_CollectandRecordInformation)'
-cstr = ["p_CollectandRecordInformation"]
+cstr = ["p_CollectandRecordInformation", "p_MeetingUser"]
 
 [[entry]]
 id = "R9_1"
 kind = "requirement"
 ltl = 'G((p_AgentDeployed) -> X p_UpdateInformation)'
-cstr = ["p_UpdateInformation"]
+cstr = ["p_AgentDeployed", "p_UpdateInformation"]
 
 [[entry]]
 id = "R10"
 kind = "requirement"
 ltl = 'G((p_GiveSuggestion) -> X p_ConsiderUserPractices)'
-cstr = ["p_ConsiderUserPractices"]
+cstr = ["p_ConsiderUserPractices", "p_GiveSuggestion"]
 
 [[entry]]
 id = "R11"
 kind = "requirement"
 ltl = 'G((p_MeetingUser) -> X p_AskForEmergencyContact)'
-cstr = ["p_AskForEmergencyContact"]
+cstr = ["p_AskForEmergencyContact", "p_MeetingUser"]
 
 [[entry]]
 id = "R11_1"
 kind = "requirement"
 ltl = 'G((p_AskForEmergencyContact) -> X p_InformUser)'
-cstr = ["p_InformUser"]
+cstr = ["p_AskForEmergencyContact", "p_InformUser"]
 
 [[entry]]
 id = "R12"
 kind = "requirement"
 ltl = 'G((p_AgentDeployed & !p_personAuthorized) -> X !p_ShowDataHistory)'
-cstr = ["p_ShowDataHistory"]
+cstr = ["p_AgentDeployed", "p_ShowDataHistory"]
 
 [[entry]]
 id = "R12_1"
 kind = "requirement"
 ltl = 'G((p_ShowDataHistory & p_dataNeedsChecking) -> X p_ProvideDataSummaries)'
-cstr = ["p_ProvideDataSummaries"]
+cstr = ["p_ProvideDataSummaries", "p_ShowDataHistory"]
 
 [[entry]]
 id = "R13"
 kind = "requirement"
 ltl = 'G((p_UserUnpredictable) -> X !p_GiveUserDangerousObjects)'
-cstr = ["p_GiveUserDangerousObjects"]
+cstr = ["p_GiveUserDangerousObjects", "p_UserUnpredictable"]
 
 [[entry]]
 id = "R14"
 kind = "requirement"
 ltl = 'G((p_AgentDeployed & !p_userAsksForAppropriateTasks & !(p_needLevel_b2)) -> X p_RemindUserOfLimitations)'
-cstr = ["p_RemindUserOfLimitations"]
+cstr = ["p_AgentDeployed", "p_RemindUserOfLimitations"]
 
 [[entry]]
 id = "R15"
 kind = "requirement"
 ltl = 'G((p_PreparingDeployment & !p_userNeedsSpecialAccomodations) -> X p_AgentHasAppropriateAppearance)'
-cstr = ["p_AgentHasAppropriateAppearance"]
+cstr = ["p_AgentHasAppropriateAppearance", "p_PreparingDeployment"]
 
 [[entry]]
 id = "R16"
 kind = "requirement"
 ltl = 'G((p_PreparingDeployment) -> X p_CalibrateSpeech)'
-cstr = ["p_CalibrateSpeech"]
+cstr = ["p_CalibrateSpeech", "p_PreparingDeployment"]
 
 [[entry]]
 id = "R17"
 kind = "requirement"
 ltl = 'G((p_GivingCookingInstructions) -> X p_UseFirstPersonPluralLanguage)'
-cstr = ["p_UseFirstPersonPluralLanguage"]
+cstr = ["p_GivingCookingInstructions", "p_UseFirstPersonPluralLanguage"]
 
 [[entry]]
 id = "R17_1"
 kind = "requirement"
 ltl = 'G((p_GivingCookingInstructions) -> X p_InformUser)'
-cstr = ["p_InformUser"]
+cstr = ["p_GivingCookingInstructions", "p_InformUser"]
 
 [[entry]]
 id = "R18"
 kind = "requirement"
 ltl = 'G((p_BeforeCookingBegins) -> X p_AskForDetailLevelOfInstructions)'
-cstr = ["p_AskForDetailLevelOfInstructions"]
+cstr = ["p_AskForDetailLevelOfInstructions", "p_BeforeCookingBegins"]
 
 [[entry]]
 id = "R19"
 kind = "requirement"
 ltl = 'G((p_UserChangeMind & !((p_riskLevel_b2) & !0)) -> X p_RecalculateApproach)'
-cstr = ["p_RecalculateApproach"]
+cstr = ["p_RecalculateApproach", "p_UserChangeMind"]
 
 [[entry]]
 id = "R20"
 kind = "requirement"
 ltl = 'G((p_UserChangeItemLocation & !((p_riskLevel_b2) & !0)) -> X p_UpdateMap) & G((p_UserChangeItemLocation & ((p_riskLevel_b2) & !0)) -> X p_InterfereSafely)'
-cstr = ["p_InterfereSafely", "p_UpdateMap"]
+cstr = ["p_InterfereSafely", "p_UpdateMap", "p_UserChangeItemLocation"]
 
 [[entry]]
 id = "R21_1"
 kind = "requirement"
 ltl = 'G((p_FireSafetyMeasures) -> X p_OpenWindows)'
-cstr = ["p_OpenWindows"]
+cstr = ["p_FireSafetyMeasures", "p_OpenWindows"]
 
 [[entry]]
 id = "R21_2"
 kind = "requirement"
 ltl = 'G((p_FireSafetyMeasures) -> X p_AskUserIfOK)'
-cstr = ["p_AskUserIfOK"]
+cstr = ["p_AskUserIfOK", "p_FireSafetyMeasures"]
 
 [[entry]]
 id = "R21_3"
 kind = "requirement"
 ltl = 'G((p_FireSafetyMeasures) -> X p_InformCaregiver)'
-cstr = ["p_InformCaregiver"]
+cstr = ["p_FireSafetyMeasures", "p_InformCaregiver"]
 

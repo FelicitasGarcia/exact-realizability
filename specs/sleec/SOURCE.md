@@ -35,7 +35,9 @@ What the translation does:
 
 - "when E [and C] then R" becomes `G((E & C) -> X R)`: the response one step after the trigger.
   `unless` adds a negated condition, and a `then` after `unless` adds the alternative response.
-- Every name gets a `p_` prefix.
+- Events are outputs and measures are inputs: a rule's `cstr` lists its trigger event and its
+  response events, never its `{measures}`.
+- Every name gets a `p_` prefix (not in the DAISY specs).
 - Numeric and scale measures (`{x} > k`) become thresholds: `p_x_b<k>` means x is at least the k-th
   cut, and a larger cut implies the smaller ones. So the environment cannot pick impossible
   combinations such as "x > 5 and x < 3".
